@@ -1,0 +1,13 @@
+{ "name": "gdm", "type": "Default" }
+{ "name": "gnome-keyring-daemon", "type": "Default" }
+{ "name": "gnome-shell", "type": "Interactive" }
+{ "name": "ibus-daemon", "type": "Default" }
+{ "name": "ibus-engine-rime", "type": "Interactive" }
+{ "name": "kitty", "type": "Interactive" }
+{ "name": "loupe", "type": "Interactive" }
+{ "name": "nautilus", "type": "Interactive" }
+{ "name": "pipewire", "type": "Audio" }
+{ "name": "pipewire-pulse", "type": "Audio" }
+{ "name": "tabby", "type": "Interactive" }
+{ "name": "wireplumber", "type": "Audio" }
+{ "name": "Xwayland", "type": "Default" }

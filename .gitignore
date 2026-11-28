@@ -1,0 +1,13 @@
+/result
+/result-*
+/*.qcow2
+/hosts/*/site.nix
+/hosts/*/hardware-configuration.nix
+/hosts/vps/provider.nix
+/hosts/vps/admin.pub
+/.agents/
+/.aws/
+/.codex/
+/.ssh/
+/.env
+/.env.*

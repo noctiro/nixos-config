@@ -1,0 +1,6 @@
+Include conf.d/*.conf
+
+Host *
+    ForwardAgent no
+    HashKnownHosts yes
+    ServerAliveInterval 30

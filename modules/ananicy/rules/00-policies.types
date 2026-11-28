@@ -1,0 +1,5 @@
+{ "type": "Audio", "nice": -4 }
+{ "type": "BackgroundTransfer", "nice": 8, "ioclass": "best-effort", "ionice": 6 }
+{ "type": "Build", "nice": 5 }
+{ "type": "Default" }
+{ "type": "Interactive", "nice": -2 }
