@@ -53,7 +53,7 @@ in
       };
     };
     fleet.gnome.extensions = [ pkgs.gnomeExtensions.blur-my-shell ];
-    environment.systemPackages = extensions;
+    environment.systemPackages = [ pkgs.bibata-cursors ] ++ extensions;
 
     programs.dconf.profiles.user.databases = [
       {
@@ -64,6 +64,8 @@ in
             favorite-apps = strings (map (app: app.favorite) favorites);
           };
           "org/gnome/desktop/interface" = {
+            cursor-theme = "Bibata-Modern-Classic";
+            cursor-size = 24;
             font-name = "${fonts.sans} 11";
             monospace-font-name = "${fonts.mono} 11";
           };
