@@ -1,42 +1,54 @@
 # nixos-config
 
-个人 GNOME 桌面和 NixOS VPS 配置。基于 NixOS 26.05，部分桌面应用来自 `nixos-unstable-small`。版本见 [`flake.lock`](flake.lock)。
+个人电脑和服务器的 NixOS 26.05 配置。部分桌面软件来自 `nixos-unstable-small`。[依赖版本](flake.lock)
 
-## 安装与重装
+## 主机与角色
 
-- **NBook**（本机）：已装好就[直接更新](#更新与回退)；清盘重装用 [Minimal ISO 安装脚本](hosts/NBook/README.md)。
-- **VPS**：[接入已有 NixOS](docs/servers.md)。
+| 用途 | 每台机器的目录 | 共用角色 | 指南 |
+| --- | --- | --- | --- |
+| 个人电脑 | `hosts/personal/<主机名>/`，如 [NBook](hosts/personal/NBook/default.nix) | [个人桌面](nixos/roles/personal.nix) | [使用桌面](docs/personal/desktop.md) · [安装 NBook](docs/personal/nbook.md) |
+| 服务器 | `hosts/servers/<主机名>/` | [服务器](nixos/roles/server.nix) | [接入一台 VPS](docs/servers/vps.md) |
 
-## 仓库结构
+每台 VPS 或物理服务器都按自己的主机名建目录。目录名也是默认主机名，在两组中须唯一。`site.nix` 加载本机硬件或云平台设置，存在时 flake 就导出 `nixosConfigurations.<主机名>`。随仓库维护的单机配置写在同目录的 `default.nix`。[主机发现](hosts/default.nix)
 
-| 路径 | 内容 |
+## 修改配置
+
+| 改动 | 位置 |
 | --- | --- |
-| [`hosts/`](hosts/) | 选择角色，配置硬件、磁盘、引导和本机差异。 |
-| [`profiles/`](profiles/) | 组合功能模块，设置基础、个人桌面与服务器的默认值。桌面应用清单见 [`profiles/personal/apps.nix`](profiles/personal/apps.nix)。 |
-| [`modules/`](modules/) | 实现 GNOME、Shell、SSH、开发环境等功能；应用配置与应用模块放在一起。 |
-| [`packages/`](packages/) | 软件包定义与桌面软件来源选择。 |
-| [`checks/`](checks/) | 服务器安全测试。 |
+| 所有主机共用的设置 | [基础配置](nixos/roles/base.nix) |
+| GNOME、输入法、字体和音频 | [`nixos/desktop/`](nixos/desktop/) |
+| Kitty、Zed、Zsh、SSH 客户端、开发工具和游戏 | [`nixos/programs/`](nixos/programs/) |
+| 进程调度、代理和远程登录 | [Ananicy 规则](nixos/services/ananicy/README.md) · [Mihomo](nixos/services/mihomo/) · [SSH 服务](nixos/services/ssh-server.nix) |
+| 笔记本电源管理与系统安全策略 | [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
+| 登录账户与用户配置文件 | [`nixos/users/`](nixos/users/) |
+| 软件包来源与本地打包 | [`packages/`](packages/) |
+| 编译器、JDK 与项目开发环境 | [系统与开发 shell 共用的工具链](packages/toolchain.nix) · [开发 shell](devshells/) |
 
-导入方向为 `hosts → profiles → modules`。主机也可直接选用模块，例如 NBook 单独启用笔记本电源管理和游戏支持。模块不反向导入角色或主机。
+例如，只给 NBook 安装 `tree`，在主机配置中添加 `environment.systemPackages = [ pkgs.tree ];`。要给所有个人桌面安装它，把 `tree` 加入个人角色的 `inherit (pkgs)` 清单。个别主机可用 `fleet.apps.tree.enable = false;` 关闭它。LocalSend 使用 NixOS 自带的 `programs.localsend.enable` 开关。
+
+在个人电脑的配置中设置 `fleet.personal.user`，即可为该账户部署 SSH、Kitty、Zed 和 Gradle 配置。登录 Shell、UID/GID 和管理员组由主机设置。其他 flake 也可导入 `nixosModules.personal` 或 `nixosModules.server` 复用角色。[可导入的模块](nixos/default.nix)
 
 ## 更新与回退
 
-安装后仓库位于 `/etc/nixos`。从 Home Manager 版升级时，拉取后、切换前按[迁移说明](docs/personal.md#迁移旧配置)清理旧链接。NBook 日常更新：
+在目标主机上拉取配置。
 
 ```bash
 sudo git -C /etc/nixos pull --ff-only
-sudo nixos-rebuild switch --flake 'path:/etc/nixos#NBook'
 ```
 
-保留 `path:` 以读取本机配置。回退用 `sudo nixos-rebuild switch --rollback`，或在启动菜单选择上一代次。VPS 更新见[服务器指南](docs/servers.md#测试并启用)。
+旧安装拉取后，将 `hosts/NBook/` 中的本机文件一并移到 `hosts/personal/NBook/`，或将原 `hosts/vps/` 目录移到 `hosts/servers/vps/`。
 
-已安装的 NBook 不用重分区，也不用改 `site.nix`。首次启用[定期 TRIM](hosts/NBook/README.md#磁盘维护)后重启一次。
+在主机上运行以下命令，`nixos-rebuild` 默认按当前主机名选择配置。`path:` 让 Nix 读取 Git 忽略的 `site.nix` 和硬件配置。
 
-## 开发与检查
+```bash
+sudo nixos-rebuild switch --flake path:/etc/nixos
+```
 
-- `nix develop .#zulu21`：进入 Java 开发环境，也提供 `zulu8`、`zulu17` 和 `zulu25`。
-- `nix develop .#openwrt`：进入 OpenWrt 固件构建环境。
-- `nix flake check`：在 `x86_64-linux` 上运行 `server-security`。
+也可在路径后指定配置名，例如 `path:/etc/nixos#NBook`。要回退，运行 `sudo nixos-rebuild switch --rollback`，或在启动菜单选择上一代系统。
+
+## 检查配置
+
+在仓库根目录运行 `nix flake check`。`x86_64-linux` 上的检查涵盖 NBook 系统求值、个人角色在另一台电脑上的配置和服务器角色的安全策略。单独检查 NBook 求值可运行 `nix eval --raw .#checks.x86_64-linux.nbook-eval.drvPath`。[检查定义](checks/default.nix)
 
 ## 许可证
 

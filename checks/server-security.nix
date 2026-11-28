@@ -28,8 +28,6 @@ in
   name = "server-security";
 
   nodes.server = { lib, ... }: {
-    imports = [ ../profiles/server.nix ];
-    system.stateVersion = "26.05";
     services.openssh.ports = [ 2222 ];
     # The QEMU test framework normally disables network time in guests.
     services.timesyncd.enable = lib.mkForce true;
@@ -77,7 +75,7 @@ in
         client.succeed(login)
         client.fail(f"{ssh} -o PubkeyAuthentication=no -p 2222 root@server true")
         client.fail(f"{ssh} -i /tmp/admin -p 22 root@server true")
-        server.succeed("sshd -T | grep -Fx 'authenticationmethods publickey'")
+        server.succeed("sshd -T -f /etc/ssh/sshd_config | grep -Fxi 'AuthenticationMethods publickey'")
 
     with subtest("the SSH jail blocks and unblocks the client on the custom port"):
         addr = server.succeed("getent ahostsv4 client | awk 'NR == 1 {print $1}'").strip()

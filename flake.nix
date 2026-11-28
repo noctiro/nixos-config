@@ -20,35 +20,26 @@
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
         (system: f nixpkgs.legacyPackages.${system});
-      packagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs openfang; };
-      appPackagesModule = { pkgs, ... }: {
-        _module.args.appPackages = (packagesFor pkgs).appPackages;
-      };
-      nixosModules = {
-        base = ./profiles/base.nix;
-        server = ./profiles/server.nix;
-        personal = {
-          imports = [ ./profiles/personal appPackagesModule ];
-        };
-        laptop = ./modules/laptop.nix;
-        desktop = {
-          imports = [ ./modules/desktop ./modules/apps/kitty ];
-        };
-        development = ./modules/development;
-        gaming = ./modules/gaming.nix;
+      extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs openfang; };
+      nixosModules = import ./nixos { inherit lib extraPackagesFor; };
+      mkHost = import ./hosts/mk-host.nix {
+        inherit lib;
+        specialArgs = { inherit nixosModules disko lanzaboote; };
       };
     in
     {
       inherit nixosModules;
+      nixosConfigurations = import ./hosts { inherit lib mkHost nixosModules; };
 
-      nixosConfigurations = import ./hosts { inherit lib disko lanzaboote appPackagesModule; };
-
-      packages = forEachPkgs (pkgs: (packagesFor pkgs).exported // {
+      packages = forEachPkgs (pkgs: {
+        inherit (extraPackagesFor pkgs) cc-switch cider codex openfang tabby-terminal;
         inherit (disko.packages.${pkgs.stdenv.hostPlatform.system}) disko;
         inherit (pkgs) sbctl;
       });
-      checks.x86_64-linux.server-security =
-        nixpkgs.legacyPackages.x86_64-linux.testers.runNixOSTest ./checks/server-security.nix;
-      devShells = forEachPkgs (pkgs: import ./modules/development/shells.nix { inherit pkgs; });
+      devShells = forEachPkgs (pkgs: import ./devshells { inherit pkgs; });
+      checks.x86_64-linux = import ./checks {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        inherit lib mkHost nixosModules;
+      };
     };
 }
