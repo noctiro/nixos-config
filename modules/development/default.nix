@@ -6,6 +6,8 @@ let
   jdkEtcPath = jdk: "jvm/zulu-${toString jdk.major}";
 in
 {
+  imports = [ ./gradle.nix ];
+
   options.fleet.development.zuluVersions = lib.mkOption {
     type = lib.types.nonEmptyListOf lib.types.ints.positive;
     default = toolchain.zulu.defaultVersions;
@@ -13,9 +15,15 @@ in
     description = "Zulu JDK major versions in preference order. The first is the default Java toolchain.";
   };
 
-  config = {
-    _module.args.zuluPackages = map (jdk: jdk.package) jdks;
+  options.fleet.development.zuluPackages = lib.mkOption {
+    type = lib.types.listOf lib.types.package;
+    default = map (jdk: jdk.package) jdks;
+    internal = true;
+    readOnly = true;
+    description = "JDK packages for the configured Zulu versions.";
+  };
 
+  config = {
     programs.java = {
       enable = true;
       package = lib.mkDefault (builtins.head jdks).package;

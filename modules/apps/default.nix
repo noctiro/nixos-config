@@ -15,7 +15,6 @@ let
         description = "Install the application and apply its desktop integration.";
       };
       package = optional types.package "Package to install system-wide.";
-      home = optional types.deferredModule "Home Manager module for the desktop user.";
       favorite = optional types.str "Desktop file ID to pin in GNOME.";
       favoriteOrder = mkOption {
         type = types.int;

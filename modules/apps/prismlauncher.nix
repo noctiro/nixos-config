@@ -1,7 +1,12 @@
-{ lib, pkgs, zuluPackages, ... }:
+{ config, lib, pkgs, ... }:
 
+let
+  jdks = config.fleet.development.zuluPackages or [ ];
+in
 {
-  fleet.apps.prismlauncher.package = lib.mkDefault (pkgs.prismlauncher.override {
-    jdks = zuluPackages;
-  });
+  imports = [ ./default.nix ];
+
+  fleet.apps.prismlauncher.package = lib.mkDefault (
+    if jdks == [ ] then pkgs.prismlauncher else pkgs.prismlauncher.override { inherit jdks; }
+  );
 }

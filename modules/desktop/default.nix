@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  imports = [ ../apps ../apps/kitty ./fonts ./gnome.nix ];
+  imports = [ ../apps/default.nix ./fonts ./gnome.nix ];
 
   services.pipewire = {
     enable = true;

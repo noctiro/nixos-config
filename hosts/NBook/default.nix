@@ -1,10 +1,8 @@
-{ nixosModules, ... }:
-
 {
   imports = [
-    nixosModules.personal
-    nixosModules.laptop
-    nixosModules.gaming
+    ../../profiles/personal
+    ../../modules/laptop.nix
+    ../../modules/gaming.nix
     ./graphics.nix
     ./performance.nix
     ./secure-boot.nix

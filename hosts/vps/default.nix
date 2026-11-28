@@ -1,7 +1,7 @@
-{ lib, nixosModules, ... }:
+{ lib, ... }:
 
 {
-  imports = [ nixosModules.server ];
+  imports = [ ../../profiles/server.nix ];
 
   system.stateVersion = lib.mkDefault "26.05";
 }

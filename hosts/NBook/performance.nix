@@ -24,7 +24,6 @@
   };
 
   hardware.block.scheduler."nvme[0-9]*" = "kyber";
-  services.fstrim.enable = true;
 
   services.tlp.settings = {
     CPU_SCALING_GOVERNOR_ON_AC = "performance";

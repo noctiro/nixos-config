@@ -11,9 +11,10 @@
     settings.experimental-features = [ "nix-command" "flakes" ];
   };
 
+  programs.git.enable = true;
+
   environment.systemPackages = with pkgs; [
     curl
-    git
     jq
     ripgrep
     rsync

@@ -23,8 +23,6 @@ let
   };
 in
 {
-  imports = [ ../../modules/apps/prismlauncher.nix ../../modules/apps/zed ];
-
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) packages;
 
   programs.localsend.enable = lib.mkDefault true;

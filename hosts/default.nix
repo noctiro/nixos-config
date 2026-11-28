@@ -1,4 +1,4 @@
-{ lib, lanzaboote, nixosModules }:
+{ lib, disko, lanzaboote, appPackagesModule }:
 
 let
   siteFor = name: ./${name}/site.nix;
@@ -7,6 +7,6 @@ let
   ) (builtins.readDir ./.);
 in
 lib.mapAttrs (name: _: lib.nixosSystem {
-  specialArgs = { inherit lanzaboote nixosModules; };
-  modules = [ { networking.hostName = lib.mkDefault name; } ./${name} (siteFor name) ];
+  specialArgs = { inherit disko lanzaboote; };
+  modules = [ appPackagesModule { networking.hostName = lib.mkDefault name; } ./${name} (siteFor name) ];
 }) configured
