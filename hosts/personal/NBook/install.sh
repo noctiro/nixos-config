@@ -31,9 +31,13 @@ done
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.."
 [[ -d .git ]] || fail '请从克隆的 Git 仓库运行安装脚本。'
-staging=$(mktemp -d /tmp/nbook-install.XXXXXXXX)
-trap 'rm -r -- "$staging"' EXIT
-git -c "safe.directory=$PWD" archive HEAD | tar -x -C "$staging"
+scratch=$(mktemp -d /tmp/nbook-install.XXXXXXXX)
+trap 'rm -r -- "$scratch"' EXIT
+staging=$scratch/source
+nix_cmd=(nix --extra-experimental-features 'nix-command flakes')
+"${nix_cmd[@]}" flake prefetch . --out-link "$scratch/public"
+cp -R -- "$scratch/public/." "$staging"
+chmod -R u+w -- "$staging"
 
 nbook_dir=$staging/hosts/personal/NBook
 nixos-generate-config --no-filesystems --show-hardware-config > "$nbook_dir/hardware-configuration.nix"
@@ -46,7 +50,6 @@ cat > "$nbook_dir/site.nix" <<EOF
 }
 EOF
 
-nix_cmd=(nix --extra-experimental-features 'nix-command flakes')
 flake="path:$staging"
 nbook_config="$flake#nixosConfigurations.NBook.config"
 system_build="$nbook_config.system.build"

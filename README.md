@@ -11,44 +11,53 @@
 
 每台 VPS 或物理服务器都按自己的主机名建目录。目录名也是默认主机名，在两组中须唯一。`site.nix` 加载本机硬件或云平台设置，存在时 flake 就导出 `nixosConfigurations.<主机名>`。随仓库维护的单机配置写在同目录的 `default.nix`。[主机发现](hosts/default.nix)
 
-## 修改配置
+## 配置放在哪里
 
-| 改动 | 位置 |
+先确定哪些机器应当继承这项改动。全部机器的默认值放在基础角色，个人电脑和服务器的默认值各放在对应角色。某台机器才需要的功能由该机开启，可复用的实现按下表归档。[基础角色](nixos/roles/base.nix) · [个人角色](nixos/roles/personal.nix) · [服务器角色](nixos/roles/server.nix)
+
+| 改动 | 维护位置 |
 | --- | --- |
-| 所有主机共用的设置 | [基础配置](nixos/roles/base.nix) |
-| GNOME、输入法、字体和音频 | [`nixos/desktop/`](nixos/desktop/) |
-| Kitty、Zed、Zsh、SSH 客户端、开发工具和游戏 | [`nixos/programs/`](nixos/programs/) |
-| 进程调度、代理和远程登录 | [Ananicy 规则](nixos/services/ananicy/README.md) · [Mihomo](nixos/services/mihomo/) · [SSH 服务](nixos/services/ssh-server.nix) |
-| 笔记本电源管理与系统安全策略 | [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
-| 登录账户与用户配置文件 | [`nixos/users/`](nixos/users/) |
-| 软件包来源与本地打包 | [`packages/`](packages/) |
-| 编译器、JDK 与项目开发环境 | [系统与开发 shell 共用的工具链](packages/toolchain.nix) · [开发 shell](devshells/) |
+| 硬件、引导、磁盘布局和单机功能选择 | [NBook 主机配置](hosts/personal/NBook/default.nix) 选择游戏支持、Hermes 桌面控制和虚拟机等功能。[本机性能参数](hosts/personal/NBook/performance.nix) 设置编译并发与 zram 容量。实际磁盘标识和探测到的硬件由 `site.nix` 引入 |
+| 机主的登录账户、权限、地区和应用偏好 | [noctiro 的配置](hosts/personal/noctiro.nix) 由其电脑按需导入，集中设置登录 Shell、UID/GID、管理员组、Nix 缓存镜像、Bootvine 和 Hermes 参数 |
+| 个人电脑默认安装的软件 | [个人角色](nixos/roles/personal.nix)通过 `imports` 选择 Kitty、LibreWolf 等带配置的程序，通过 `fleet.apps` 清单选择 Chromium、Thunderbird 和 Hermes CLI 等软件包 |
+| 单个程序的配置、默认文件关联、收藏或快捷键声明 | [`nixos/programs/`](nixos/programs/)，例如 [LibreWolf 的网页关联](nixos/programs/librewolf.nix) 和 [Kitty 的启动快捷键](nixos/programs/kitty/) |
+| Wayland 会话、输入法、字体和音频 | [`nixos/desktop/`](nixos/desktop/) |
+| GDM、GNOME 原生应用（Nautilus、Loupe）、收藏栏与快捷键的 dconf 设置 | [GNOME 模块](nixos/desktop/gnome.nix) |
+| GNOME Shell 扩展的安装、启用和专属设置 | [扩展模块](nixos/desktop/gnome-extensions.nix)，包括 Copyous 的数据库设置 |
+| 守护进程、socket、服务账户和运行策略 | [`nixos/services/`](nixos/services/)，例如 [Hermes 虚拟机服务](nixos/services/hermes/) 和 [Ananicy 进程规则](nixos/services/ananicy/README.md) |
+| 可复用的系统策略 | 构建任务调度、BBR 和 zram 见[工作站性能配置](nixos/system/workstation-performance.nix)。电源和安全策略见 [TLP](nixos/system/laptop-power.nix) 和 [AppArmor](nixos/system/apparmor/) |
+| 个人账户和受管用户文件的部署方式 | [`nixos/users/`](nixos/users/) |
+| 软件包来源、版本、构建方式及虚拟机镜像 | [`packages/`](packages/) |
+| 项目的临时开发环境 | [`devshells/`](devshells/)，与系统开发工具共用 [工具链](packages/toolchain.nix) |
 
-例如，只给 NBook 安装 `tree`，在主机配置中添加 `environment.systemPackages = [ pkgs.tree ];`。要给所有个人桌面安装它，把 `tree` 加入个人角色的 `inherit (pkgs)` 清单。个别主机可用 `fleet.apps.tree.enable = false;` 关闭它。LocalSend 使用 NixOS 自带的 `programs.localsend.enable` 开关。
+例如，noctiro 希望在自己的电脑上使用 `tree`，可以在机主配置中写 `fleet.apps.tree = pkgs.tree;`。所有个人电脑都需要时，把包名加入个人角色的清单，各机可用 `fleet.apps.tree.enable = false;` 关闭。可覆盖的默认关联按 MIME 类型使用 `lib.mkDefault`。关闭应用后，模块停止为它生成快捷键、收藏和默认关联。
 
-在个人电脑的配置中设置 `fleet.personal.user`，即可为该账户部署 SSH、Kitty、Zed 和 Gradle 配置。登录 Shell、UID/GID 和管理员组由主机设置。其他 flake 也可导入 `nixosModules.personal` 或 `nixosModules.server` 复用角色。[可导入的模块](nixos/default.nix)
+设定 `fleet.personal.user` 后，个人角色为该账户部署 SSH、Kitty、Zed 和 Gradle 配置。其他 flake 可导入 `nixosModules.personal` 或 `nixosModules.server` 复用角色，也可导入 `nixosModules.desktop` 单独使用包含 GNOME、Kitty 和 `Super+T` 快捷键的桌面预设。[可导入的模块](nixos/default.nix)
 
 ## 更新与回退
 
-在目标主机上拉取配置。
+用拥有 `/etc/nixos` 工作树的账户拉取配置。如果工作树属于 root，可在 root shell 中执行本节命令。
 
 ```bash
-sudo git -C /etc/nixos pull --ff-only
+git -C /etc/nixos pull --ff-only
 ```
 
 旧安装拉取后，将 `hosts/NBook/` 中的本机文件一并移到 `hosts/personal/NBook/`，或将原 `hosts/vps/` 目录移到 `hosts/servers/vps/`。
 
-在主机上运行以下命令，`nixos-rebuild` 默认按当前主机名选择配置。`path:` 让 Nix 读取 Git 忽略的 `site.nix` 和硬件配置。
+在目标主机上执行检查并切换系统。`nixos-rebuild` 默认按当前主机名选择配置。
 
 ```bash
-sudo nixos-rebuild switch --flake path:/etc/nixos
+nix flake check --impure /etc/nixos
+nixos-rebuild switch --sudo --impure --flake /etc/nixos
 ```
 
-也可在路径后指定配置名，例如 `path:/etc/nixos#NBook`。要回退，运行 `sudo nixos-rebuild switch --rollback`，或在启动菜单选择上一代系统。
+Git flake 使用已登记文件的当前工作树，新建公共模块可用 `git add -N -- 文件路径` 登记。`--impure` 允许主机配置读取 `/etc/nixos/hosts/` 下由 Git 忽略的 `site.nix` 和它引用的文件。硬件配置和公钥可以在这里引用，私钥和令牌由服务在运行时读取。预览构建可将 `switch --sudo` 换成 `build`。[主机发现](hosts/default.nix)
+
+要回退，运行 `sudo nixos-rebuild switch --rollback`，或在启动菜单选择上一代系统。
 
 ## 检查配置
 
-在仓库根目录运行 `nix flake check`。`x86_64-linux` 上的检查涵盖 NBook 系统求值、个人角色在另一台电脑上的配置和服务器角色的安全策略。单独检查 NBook 求值可运行 `nix eval --raw .#checks.x86_64-linux.nbook-eval.drvPath`。[检查定义](checks/default.nix)
+在公共仓库根目录运行 `nix flake check`。在已安装的主机上加 `--impure`，检查也会求值本机的实际系统配置。`nbook-eval` 用模拟磁盘配置检查 NBook，`personal-role` 验证个人角色的默认值与覆盖，`hermes-features` 验证 Hermes 两项功能独立启用的情况，`server-security` 用虚拟机检查服务器的安全策略。[检查定义](checks/default.nix)
 
 ## 许可证
 

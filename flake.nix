@@ -32,7 +32,7 @@
       nixosConfigurations = import ./hosts { inherit lib mkHost nixosModules; };
 
       packages = forEachPkgs (pkgs: {
-        inherit (extraPackagesFor pkgs) cc-switch cider codex hermes-agent tabby-terminal;
+        inherit (extraPackagesFor pkgs) cc-switch cider codex cua-driver hermes-agent tabby-terminal;
         inherit (disko.packages.${pkgs.stdenv.hostPlatform.system}) disko;
         inherit (pkgs) sbctl;
       });

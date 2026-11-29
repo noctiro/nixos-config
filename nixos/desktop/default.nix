@@ -1,17 +1,10 @@
 { lib, pkgs, ... }:
 
 {
-  imports = [ ./fonts ./gnome.nix ../programs/kitty ];
+  imports = [ ./fonts ./gnome.nix ];
 
   environment.systemPackages = [ pkgs.wl-clipboard ];
-  fleet.apps = {
-    loupe.package = lib.mkDefault pkgs.loupe;
-    nautilus = {
-      package = lib.mkDefault pkgs.nautilus;
-      favorite = lib.mkDefault "org.gnome.Nautilus.desktop";
-      favoriteOrder = lib.mkDefault 10;
-    };
-  };
+  environment.sessionVariables.NIXOS_OZONE_WL = lib.mkDefault "1";
 
   services.pipewire = {
     enable = true;

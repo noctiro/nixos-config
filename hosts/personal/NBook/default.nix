@@ -1,35 +1,23 @@
-{ config, lib, pkgs, nixosModules, disko, lanzaboote, ... }:
+{ nixosModules, disko, lanzaboote, ... }:
 
-let
-  user = config.fleet.personal.user;
-in
 {
   imports = [
+    ../noctiro.nix
     nixosModules.laptop
     nixosModules.gaming
     disko.nixosModules.disko
     lanzaboote.nixosModules.lanzaboote
     ./graphics.nix
+    nixosModules.workstationPerformance
     ./performance.nix
     ./secure-boot.nix
     ./storage.nix
   ];
 
   system.stateVersion = "26.05";
-  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30" ];
-  environment.systemPackages = [ pkgs.chromium ];
-  time.timeZone = lib.mkDefault "Asia/Singapore";
-  i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
-  fleet.personal.user = lib.mkDefault "noctiro";
-  users = lib.mkIf (user != null) {
-    users.${user} = {
-      uid = lib.mkDefault 1000;
-      group = user;
-      shell = pkgs.zsh;
-      extraGroups = [ "wheel" ];
-    };
-    groups.${user}.gid = lib.mkDefault 1000;
-  };
+
+  fleet.hermes.computerUse.enable = true;
+  fleet.hermes.sandboxes.enable = true;
 
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;

@@ -9,8 +9,6 @@ let
   shortcuts = lib.mapAttrs' (name: app:
     lib.nameValuePair "${mediaKeys}/custom-keybindings/${name}" app.shortcut
   ) (lib.filterAttrs (_: app: app.shortcut.binding != null) apps);
-  extensions = config.fleet.gnome.extensions;
-  extensionIds = map (extension: extension.extensionUuid) extensions;
   inputMethod = config.i18n.inputMethod;
   useRime = inputMethod.enable && inputMethod.type == "ibus"
     && lib.elem pkgs.ibus-engines.rime inputMethod.ibus.engines;
@@ -28,14 +26,7 @@ let
   strings = values: if values == [ ] then lib.gvariant.mkEmptyArray lib.gvariant.type.string else values;
 in
 {
-  imports = [ ../programs/app-options.nix ];
-
-  options.fleet.gnome.extensions = lib.mkOption {
-    type = lib.types.listOf lib.types.package;
-    default = [ ];
-    apply = lib.unique;
-    description = "GNOME Shell extension packages to install and enable using their extensionUuid.";
-  };
+  imports = [ ../programs/app-options.nix ./gnome-extensions.nix ];
 
   config = {
     hardware.graphics.enable = true;
@@ -58,26 +49,21 @@ in
     services.avahi.enable = false;
     services.dleyna.enable = false;
 
-    fleet.gnome.extensions = with pkgs.gnomeExtensions; [
-      appindicator
-      blur-my-shell
-      caffeine
-      copyous
-      dash-to-dock
-      dynamic-music-pill
-      vitals
-      wallpaper-slideshow
-    ];
-    environment.systemPackages = [ pkgs.bibata-cursors ] ++ extensions;
+    fleet.apps = {
+      loupe.package = lib.mkDefault pkgs.loupe;
+      nautilus = {
+        package = lib.mkDefault pkgs.nautilus;
+        favorite = lib.mkDefault "org.gnome.Nautilus.desktop";
+        favoriteOrder = lib.mkDefault 10;
+      };
+    };
+    environment.systemPackages = [ pkgs.bibata-cursors ];
 
     programs.dconf.profiles.user.databases = [
       {
         settings = shortcuts // {
           "${mediaKeys}".custom-keybindings = strings (map (path: "/${path}/") (builtins.attrNames shortcuts));
-          "org/gnome/shell" = {
-            enabled-extensions = strings extensionIds;
-            favorite-apps = strings (map (app: app.favorite) favorites);
-          };
+          "org/gnome/shell".favorite-apps = strings (map (app: app.favorite) favorites);
           "org/gnome/desktop/interface" = {
             cursor-theme = "Bibata-Modern-Classic";
             cursor-size = lib.gvariant.mkInt32 24;
@@ -92,11 +78,6 @@ in
           "org/gnome/desktop/input-sources".sources = keyboardSources ++ [
             (lib.gvariant.mkTuple [ "ibus" "rime" ])
           ];
-        } // lib.optionalAttrs (lib.elem pkgs.gnomeExtensions.blur-my-shell.extensionUuid extensionIds) {
-          "org/gnome/shell/extensions/blur-my-shell/applications".blur = false;
-        } // lib.optionalAttrs (lib.elem pkgs.gnomeExtensions.copyous.extensionUuid extensionIds) {
-          # Gda 6 can crash GNOME Shell when Copyous opens its SQLite database.
-          "org/gnome/shell/extensions/copyous".database-backend = "json";
         };
       }
     ];

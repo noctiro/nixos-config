@@ -34,7 +34,8 @@ sudo cp /etc/nixos/hosts/servers/site.example.nix "$server_dir/site.nix"
 
 ```bash
 sudo env NIX_CONFIG='experimental-features = nix-command flakes' \
-  nixos-rebuild test --flake "path:/etc/nixos#$server_name"
+  nix shell 'github:NixOS/nixpkgs/nixos-26.11#git' --command \
+  nixos-rebuild test --impure --flake "/etc/nixos#$server_name"
 ```
 
 在工作站另开终端，用对应的私钥新建连接。将 `VPS` 换成服务器地址，自定义 SSH 端口可用 `-p` 指定。
@@ -46,7 +47,7 @@ ssh -S none -o IdentitiesOnly=yes -i /path/to/admin root@VPS
 新连接登录成功后，回到原会话，将刚测试的配置设为下次启动项并重启。
 
 ```bash
-sudo nixos-rebuild boot --flake "path:/etc/nixos#$server_name" && sudo reboot
+sudo nixos-rebuild boot --impure --flake "/etc/nixos#$server_name" && sudo reboot
 ```
 
 重启后再用同一把密钥登录。日常更新见[更新与回退](../../README.md#更新与回退)。

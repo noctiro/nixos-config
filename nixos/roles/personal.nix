@@ -8,29 +8,27 @@ in
   imports = [
     ./base.nix
     ../desktop
-    ../programs/zed
     ../programs/development
-    ../programs/zsh
+    ../programs/kitty
+    ../programs/librewolf.nix
     ../programs/ssh-client
-    ../users/personal.nix
-    ../services/mihomo
+    ../programs/zed
+    ../programs/zsh
     ../services/ananicy
+    ../services/hermes
+    ../services/mihomo
+    ../users/personal.nix
   ];
 
   networking.networkmanager.enable = true;
   services.flatpak.enable = false;
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
   programs.git.config.init.defaultBranch = "main";
   programs.localsend.enable = lib.mkDefault true;
+  fleet.hermes.computerUse.package = lib.mkDefault extraPackages.cua-driver;
 
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) {
-    inherit (pkgs) btop element-desktop fastfetch fd gh libreoffice pciutils qbittorrent zellij;
+    inherit (pkgs) btop chromium element-desktop fastfetch fd gh libreoffice pciutils qbittorrent thunderbird zellij;
     inherit (extraPackages) anytype cc-switch cider codex hermes-agent tabby-terminal tor-browser vesktop;
-    librewolf = pkgs.librewolf.override {
-      nativeMessagingHosts = config.programs.firefox.nativeMessagingHosts.packages;
-    };
     prismlauncher = pkgs.prismlauncher.override { jdks = config.fleet.development.zuluPackages; };
   };
-
-  fleet.userFiles.user = lib.mkDefault config.fleet.personal.user;
 }
