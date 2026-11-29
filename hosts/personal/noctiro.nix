@@ -20,9 +20,4 @@ in
   nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30" ];
 
   services.bootvine.enable = lib.mkDefault true;
-  fleet.hermes.settings = {
-    webapp.enabled = lib.mkDefault true;
-    agent.max_turns = lib.mkDefault 150;
-    agent.reasoning_effort = lib.mkDefault "medium";
-  };
 }

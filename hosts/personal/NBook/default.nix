@@ -17,7 +17,6 @@
   system.stateVersion = "26.05";
 
   fleet.hermes.computerUse.enable = true;
-  fleet.hermes.sandboxes.enable = true;
 
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;

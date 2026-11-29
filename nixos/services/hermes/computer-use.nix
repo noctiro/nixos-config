@@ -13,10 +13,16 @@ let
         ${driver} "$@" | ${lib.getExe pkgs.jq} --arg cmd "$0" '.mcp_invocation.command = $cmd'
         exit ;;
       mcp)
+        if [[ ''${CUA_DRIVER_EMBEDDED:-} == 1 ]]; then
+          exec ${driver} "$@"
+        fi
         for arg in "$@"; do
-          case "$arg" in --socket|--socket=*|--direct) exec ${driver} "$@" ;; esac
+          case "$arg" in
+            --socket|--socket=*|--direct|--embedded) exec ${driver} "$@" ;;
+          esac
         done
-        exec ${driver} "$@" --socket "$HOME/.cache/cua-driver/cua-driver.sock" ;;
+        set -- "$@" --socket "$HOME/.cache/cua-driver/cua-driver.sock"
+        ;;
     esac
     exec ${driver} "$@"
   '';
@@ -34,14 +40,8 @@ in
     environment.systemPackages = [ cfg.package ];
     # Hermes checks its own package manager unless an external driver is selected.
     environment.etc."hermes/.env".text = "HERMES_CUA_DRIVER_CMD=${hermesDriver}\n";
-    fleet.hermes.settings = {
-      computer_use.backend = "cua";
-      computer_use.native_wayland = true;
-      bot_desktop.placement = "gateway";
-    };
+    fleet.hermes.settings.computer_use.native_wayland = true;
 
-    # Create the socket directory before a lingering gateway enters its mount namespace.
-    systemd.user.tmpfiles.users.${user}.rules = [ "d %h/.cache/cua-driver 0700 - - -" ];
     systemd.user.services.cua-driver = {
       description = "Computer Use for the active desktop session";
       wantedBy = [ "graphical-session.target" ];
@@ -54,6 +54,8 @@ in
       };
       serviceConfig = {
         ExecStart = "${driver} serve";
+        CacheDirectory = "cua-driver";
+        CacheDirectoryMode = "0700";
         Restart = "on-failure";
         UMask = "0077";
       };

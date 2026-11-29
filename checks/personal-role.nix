@@ -14,10 +14,7 @@ let
   desktopPreset = (systemWith desktop).config;
   personalHost = systemWith personal;
   owner = (personalHost.extendModules {
-    modules = [
-      ../hosts/personal/noctiro.nix
-      { fleet.hermes.settings.agent.max_turns = 40; }
-    ];
+    modules = [ ../hosts/personal/noctiro.nix ];
   }).config;
   otherHost = personalHost.extendModules {
     modules = [ {
@@ -47,8 +44,8 @@ assert personalHost.config.fleet.apps.kitty.enable;
 assert lib.filterAttrs (_: account: account.isNormalUser) personalHost.config.users.users == { };
 assert !personalHost.config.services.bootvine.enable;
 assert owner.fleet.personal.user == "noctiro" && owner.services.bootvine.enable;
-assert owner.fleet.hermes.settings.agent.max_turns == 40;
-assert !owner.fleet.hermes.computerUse.enable && !owner.fleet.hermes.sandboxes.enable;
+assert owner.fleet.hermes.settings == { };
+assert !owner.fleet.hermes.computerUse.enable;
 assert personalHost.config.fleet.userFiles.user == null;
 assert !(personalHost.config.environment.etc ? "hermes/config.yaml");
 assert personalHost.config.xdg.mime.defaultApplications."x-scheme-handler/https" == "librewolf.desktop";
@@ -59,7 +56,6 @@ assert cfg.fleet.userFiles.user == "desktop-user";
 assert cfg.environment.etc ? "nixos-personal/zed-settings.json";
 assert !(cfg.environment.etc ? "nixos-personal/kitty.conf");
 assert !(cfg.xdg.mime.defaultApplications ? "x-scheme-handler/https");
-assert !(cfg.users.users ? hermes-sandboxes) && !(cfg.systemd.sockets ? hermes-sandboxes);
 assert cfg.environment.etc ? "hermes/config.yaml";
 assert !(withoutHermes.config.environment.etc ? "hermes/config.yaml");
 assert !(cfg.systemd.user.services ? hermes-gateway);

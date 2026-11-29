@@ -1,13 +1,7 @@
-{ lib, stdenv, fetchurl, autoPatchelfHook, libx11, libxi, libxkbcommon, libei, pipewire, release }:
+{ lib, stdenv, upstream, autoPatchelfHook, libx11, libxi, libxkbcommon, libei, pipewire }:
 
-let
-  targets = { x86_64-linux = "linux-x64"; aarch64-linux = "linux-arm64"; };
-  artifact = release.artifacts.${targets.${stdenv.hostPlatform.system}};
-in
 stdenv.mkDerivation {
-  pname = "cua-driver";
-  inherit (release) version;
-  src = fetchurl { inherit (artifact) url sha256; };
+  inherit (upstream) pname version srcs;
   sourceRoot = ".";
   dontBuild = true;
   nativeBuildInputs = [ autoPatchelfHook ];
@@ -16,8 +10,7 @@ stdenv.mkDerivation {
   runtimeDependencies = [ libei pipewire ];
   installPhase = ''
     runHook preInstall
-    install -Dm755 cua-driver -t "$out/bin"
-    install -Dm755 cua-cursor-theme -t "$out/bin"
+    install -Dm755 -t "$out/bin" cua-driver cua-cursor-theme
     runHook postInstall
   '';
   meta = {
@@ -25,7 +18,7 @@ stdenv.mkDerivation {
     homepage = "https://github.com/trycua/cua";
     license = lib.licenses.mit;
     mainProgram = "cua-driver";
-    platforms = builtins.attrNames targets;
+    platforms = [ "x86_64-linux" "aarch64-linux" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }
