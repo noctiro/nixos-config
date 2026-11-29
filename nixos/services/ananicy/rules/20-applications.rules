@@ -3,7 +3,6 @@
 { "name": "cc-switch", "type": "Interactive" }
 { "name": "Cider", "type": "Interactive" }
 { "name": "cider-2", "type": "Interactive" }
-{ "name": "element-desktop", "type": "Interactive" }
 { "name": "libreoffice", "type": "Interactive" }
 { "name": "oosplash", "type": "Interactive" }
 { "name": "soffice.bin", "type": "Interactive" }

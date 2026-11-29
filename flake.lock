@@ -267,7 +267,8 @@
         "disko": "disko",
         "hermes-agent": "hermes-agent",
         "lanzaboote": "lanzaboote",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "sable": "sable"
       }
     },
     "rust-overlay": {
@@ -288,6 +289,28 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "sable": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795809110,
+        "narHash": "sha256-e6V3BXjIxynQwloagAL+HRZttEq9NcLU+M9z0ogBmYs=",
+        "ref": "refs/tags/v26.11.5",
+        "rev": "59ad24fc9a652fce8593cbda104dbaa151f0b9aa",
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
+      },
+      "original": {
+        "ref": "refs/tags/v26.11.5",
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
       }
     },
     "uv2nix": {

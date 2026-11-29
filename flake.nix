@@ -13,14 +13,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hermes-agent.url = "git+https://github.com/NousResearch/hermes-agent?ref=refs/tags/v0.23.5&shallow=1";
+    sable = {
+      url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/v26.11.5&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, hermes-agent, ... }:
+  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, hermes-agent, sable, ... }:
     let
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
         (system: f nixpkgs.legacyPackages.${system});
-      extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs hermes-agent; };
+      extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs hermes-agent sable; };
       nixosModules = import ./nixos { inherit lib extraPackagesFor; };
       mkHost = import ./hosts/mk-host.nix {
         inherit lib;

@@ -1,4 +1,4 @@
-{ pkgs, desktop-nixpkgs, hermes-agent }:
+{ pkgs, desktop-nixpkgs, hermes-agent, sable }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -23,5 +23,6 @@ in
       version = builtins.head hermesRelease;
     }
   );
+  sable = sable.packages.${system}.sable-desktop;
   tabby-terminal = pkgs.callPackage ./tabby-terminal.nix { };
 }
