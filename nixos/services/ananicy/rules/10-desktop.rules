@@ -1,18 +1,13 @@
-{ "name": "gdm", "type": "Default" }
-{ "name": "gnome-keyring-daemon", "type": "Default" }
-{ "name": "gnome-shell", "type": "Interactive" }
-{ "name": "ibus-daemon", "type": "Default" }
-{ "name": "ibus-engine-rime", "type": "Interactive" }
-{ "name": "ibus-engine-simple", "type": "Interactive" }
-{ "name": "ibus-extension-gtk3", "type": "Interactive" }
-{ "name": "ibus-x11", "type": "Interactive" }
-{ "name": "kitty", "type": "Interactive" }
-{ "name": "loupe", "type": "Interactive" }
-{ "name": "mutter-x11-frames", "type": "Interactive" }
-{ "name": "nautilus", "type": "Interactive" }
-{ "name": "pipewire", "type": "Audio" }
-{ "name": "pipewire-pulse", "type": "Audio" }
-{ "name": "switcheroo-control", "type": "Default" }
-{ "name": "tabby", "type": "Interactive" }
-{ "name": "wireplumber", "type": "Audio" }
-{ "name": "Xwayland", "type": "Default" }
+{ "name": "ibus-daemon", "type": "UserInput" }
+{ "name": "ibus-engine-rime", "type": "UserInput" }
+{ "name": "ibus-engine-simple", "type": "UserInput" }
+{ "name": "ibus-extension-gtk3", "type": "UserInput" }
+{ "name": "ibus-portal", "type": "UserInput" }
+{ "name": "ibus-x11", "type": "UserInput" }
+
+{ "name": "at-spi2-registryd", "type": "InteractiveService" }
+{ "name": "xdg-permission-store", "type": "InteractiveService" }
+
+{ "name": "glycin-thumbnailer", "type": "InteractiveHelper" }
+{ "name": "gst-audio-thumbnailer", "type": "InteractiveHelper" }
+{ "name": "gst-video-thumbnailer", "type": "InteractiveHelper" }

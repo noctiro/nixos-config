@@ -1,12 +1,4 @@
-{ "name": "firefox", "type": "Default" }
-{ "name": "librewolf", "type": "Interactive" }
-{ "name": "localsend_app", "type": "Interactive" }
-{ "name": "mihomo", "type": "Default" }
-{ "name": "NetworkManager", "type": "Default" }
-{ "name": "qbittorrent", "type": "BackgroundTransfer" }
-{ "name": "scp", "type": "Default" }
-{ "name": "sftp", "type": "Default" }
-{ "name": "ssh", "type": "Default" }
-{ "name": "ssh-agent", "type": "Default" }
-{ "name": "tor", "type": "Default" }
-{ "name": "tor-browser", "type": "Default" }
+{ "name": "mihomo", "type": "InteractiveService" }
+
+{ "name": "qbittorrent", "type": "BackgroundApp" }
+{ "name": "qbittorrent-nox", "type": "BackgroundJob" }

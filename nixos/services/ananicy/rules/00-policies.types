@@ -1,5 +1,7 @@
-{ "type": "Audio", "nice": -4 }
-{ "type": "BackgroundTransfer", "nice": 8, "ioclass": "best-effort", "ionice": 6 }
-{ "type": "Build", "nice": 5 }
-{ "type": "Default" }
-{ "type": "Interactive", "nice": -2 }
+{ "type": "UserInput", "nice": -2 }
+{ "type": "InteractiveService", "nice": -1 }
+{ "type": "InteractiveHelper", "nice": 2 }
+{ "type": "BackgroundApp", "nice": 3 }
+{ "type": "BuildWorker", "nice": 5 }
+{ "type": "BackgroundJob", "nice": 8 }
+{ "type": "Maintenance", "nice": 10 }

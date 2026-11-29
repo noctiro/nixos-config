@@ -1,0 +1,10 @@
+{ "name": "dbus-broker", "type": "InteractiveService" }
+{ "name": "nsncd", "type": "InteractiveService" }
+
+{ "name": "fc-cache", "type": "Maintenance" }
+{ "name": "gtk-update-icon-cache", "type": "Maintenance" }
+{ "name": "gtk4-update-icon-cache", "type": "Maintenance" }
+{ "name": "update-desktop-database", "type": "Maintenance" }
+{ "name": "update-mime-database", "type": "Maintenance" }
+{ "name": "glib-compile-schemas", "type": "Maintenance" }
+{ "name": "mandb", "type": "Maintenance" }

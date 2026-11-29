@@ -6,14 +6,17 @@
     package = pkgs.ananicy-cpp;
     rulesProvider = "${./rules}";
     settings = {
-      # Keep cgroup placement under systemd, including for realtime tasks.
-      apply_cgroup = false;
+      # Named CPU policies own only nice. Keep systemd and RTKit in control of the other settings.
       apply_nice = true;
-      apply_ionice = true;
-      apply_sched = true;
-      apply_latnice = false;
+      apply_cgroup = false;
+      cgroup_load = false;
       cgroup_realtime_workaround = false;
-      check_freq = 60;
+      apply_cpuset = false;
+      apply_sched = false;
+      apply_latnice = false;
+      apply_ionice = false;
+      apply_ioclass = false;
+      apply_oom_score_adj = false;
       loglevel = "info";
     };
   };
