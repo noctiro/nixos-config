@@ -6,6 +6,7 @@
 { "name": "dtc", "type": "Default" }
 { "name": "e2fsck", "type": "Default" }
 { "name": "eza", "type": "Default" }
+{ "name": "fastfetch", "type": "Default" }
 { "name": "fd", "type": "Default" }
 { "name": "fdisk", "type": "Default" }
 { "name": "file", "type": "Default" }
@@ -23,6 +24,7 @@
 { "name": "rsync", "type": "Default" }
 { "name": "sbctl", "type": "Default" }
 { "name": "starship", "type": "Default" }
+{ "name": "switcherooctl", "type": "Default" }
 { "name": "time", "type": "Default" }
 { "name": "tlp", "type": "Default" }
 { "name": "unzip", "type": "Default" }

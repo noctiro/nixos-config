@@ -10,6 +10,7 @@
 { "name": "clang++", "type": "Default" }
 { "name": "cmake", "type": "Default" }
 { "name": "codex", "type": "Default" }
+{ "name": "codex-code-mode-host", "type": "Default" }
 { "name": "flex", "type": "Default" }
 { "name": "fnm", "type": "Default" }
 { "name": "gcc", "type": "Default" }
@@ -32,7 +33,6 @@
 { "name": "mvn", "type": "Default" }
 { "name": "ninja", "type": "Default" }
 { "name": "node", "type": "Default" }
-{ "name": "openfang", "type": "Default" }
 { "name": "patch", "type": "Default" }
 { "name": "perl", "type": "Default" }
 { "name": "pkg-config", "type": "Default" }

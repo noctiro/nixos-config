@@ -6,10 +6,13 @@
     package = pkgs.ananicy-cpp;
     rulesProvider = "${./rules}";
     settings = {
+      # Keep cgroup placement under systemd, including for realtime tasks.
+      apply_cgroup = false;
       apply_nice = true;
       apply_ionice = true;
       apply_sched = true;
       apply_latnice = false;
+      cgroup_realtime_workaround = false;
       check_freq = 60;
       loglevel = "info";
     };

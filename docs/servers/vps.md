@@ -16,7 +16,7 @@ scp /path/to/admin.pub USER@VPS:admin.pub
 server_name=$(hostname -s)
 server_dir="/etc/nixos/hosts/servers/$server_name"
 sudo nix --extra-experimental-features 'nix-command flakes' \
-  shell 'github:NixOS/nixpkgs/nixos-26.05#git' --command \
+  shell 'github:NixOS/nixpkgs/nixos-26.11#git' --command \
   git clone https://github.com/noctiro/nixos-config.git /etc/nixos.new &&
 sudo mv -T /etc/nixos /etc/nixos.before-fleet &&
 sudo mv -T /etc/nixos.new /etc/nixos &&

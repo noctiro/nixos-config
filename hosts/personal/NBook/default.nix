@@ -16,6 +16,8 @@ in
   ];
 
   system.stateVersion = "26.05";
+  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30" ];
+  environment.systemPackages = [ pkgs.chromium ];
   time.timeZone = lib.mkDefault "Asia/Singapore";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   fleet.personal.user = lib.mkDefault "noctiro";

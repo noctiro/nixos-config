@@ -1,4 +1,4 @@
-{ pkgs, desktop-nixpkgs, openfang }:
+{ pkgs, desktop-nixpkgs, hermes-agent }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -10,6 +10,6 @@ in
 {
   inherit (desktop) anytype cc-switch codex tor-browser vesktop;
   cider = desktop.callPackage ./cider.nix { };
-  openfang = openfang.packages.${system}.openfang-cli;
+  hermes-agent = hermes-agent.packages.${system}.default;
   tabby-terminal = pkgs.callPackage ./tabby-terminal.nix { };
 }

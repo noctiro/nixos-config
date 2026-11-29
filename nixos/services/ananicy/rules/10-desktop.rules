@@ -3,11 +3,16 @@
 { "name": "gnome-shell", "type": "Interactive" }
 { "name": "ibus-daemon", "type": "Default" }
 { "name": "ibus-engine-rime", "type": "Interactive" }
+{ "name": "ibus-engine-simple", "type": "Interactive" }
+{ "name": "ibus-extension-gtk3", "type": "Interactive" }
+{ "name": "ibus-x11", "type": "Interactive" }
 { "name": "kitty", "type": "Interactive" }
 { "name": "loupe", "type": "Interactive" }
+{ "name": "mutter-x11-frames", "type": "Interactive" }
 { "name": "nautilus", "type": "Interactive" }
 { "name": "pipewire", "type": "Audio" }
 { "name": "pipewire-pulse", "type": "Audio" }
+{ "name": "switcheroo-control", "type": "Default" }
 { "name": "tabby", "type": "Interactive" }
 { "name": "wireplumber", "type": "Audio" }
 { "name": "Xwayland", "type": "Default" }

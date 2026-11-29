@@ -1,4 +1,5 @@
 { "name": "firefox", "type": "Default" }
+{ "name": "librewolf", "type": "Interactive" }
 { "name": "localsend_app", "type": "Interactive" }
 { "name": "mihomo", "type": "Default" }
 { "name": "NetworkManager", "type": "Default" }

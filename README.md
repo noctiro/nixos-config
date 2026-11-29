@@ -1,6 +1,6 @@
 # nixos-config
 
-个人电脑和服务器的 NixOS 26.05 配置。部分桌面软件来自 `nixos-unstable-small`。[依赖版本](flake.lock)
+个人电脑和服务器的 NixOS 26.11 配置。部分桌面软件来自 `nixos-unstable-small`。[依赖版本](flake.lock)
 
 ## 主机与角色
 

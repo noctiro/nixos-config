@@ -9,7 +9,7 @@
   };
 
   fleet.userFiles.files."zed-settings.json" = lib.mkIf config.fleet.apps.zed.enable {
-    target = "%h/.config/zed/settings.json";
+    target = "%h/.config/zed/global_settings.json";
     source = import ./config.nix {
       inherit pkgs;
       fonts = import ../../desktop/fonts/primary.nix config.fonts.fontconfig.defaultFonts;

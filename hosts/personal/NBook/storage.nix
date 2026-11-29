@@ -4,13 +4,10 @@ let
   inherit (import ./storage-layout.nix) mapperName btrfsMountOptions subvolumes esp;
 in
 {
-  boot.initrd = {
-    systemd.enable = true;
-    luks.devices.${mapperName} = {
-      allowDiscards = lib.mkDefault true;
-      # Detach the encrypted device after the root filesystem is unmounted.
-      crypttabExtraOpts = [ "x-initrd.attach" ];
-    };
+  boot.initrd.luks.devices.${mapperName} = {
+    allowDiscards = lib.mkDefault true;
+    # Detach the encrypted device after the root filesystem is unmounted.
+    crypttabExtraOpts = [ "x-initrd.attach" ];
   };
 
   services.fstrim = {

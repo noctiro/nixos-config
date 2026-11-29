@@ -45,7 +45,10 @@ in
       in
       {
         inherit major name;
-        package = pkgs.${name};
+        # Older Zulu releases pull in GTK 2 for the optional Swing GTK theme.
+        package = if major < 17
+          then pkgs.${name}.override { gtkSupport = false; }
+          else pkgs.${name};
         homeVariable = "JAVA${version}_HOME";
       };
   };

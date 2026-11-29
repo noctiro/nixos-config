@@ -24,8 +24,11 @@ in
   programs.localsend.enable = lib.mkDefault true;
 
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) {
-    inherit (pkgs) btop element-desktop fd gh libreoffice pciutils qbittorrent zellij;
-    inherit (extraPackages) anytype cc-switch cider codex openfang tabby-terminal tor-browser vesktop;
+    inherit (pkgs) btop element-desktop fastfetch fd gh libreoffice pciutils qbittorrent zellij;
+    inherit (extraPackages) anytype cc-switch cider codex hermes-agent tabby-terminal tor-browser vesktop;
+    librewolf = pkgs.librewolf.override {
+      nativeMessagingHosts = config.programs.firefox.nativeMessagingHosts.packages;
+    };
     prismlauncher = pkgs.prismlauncher.override { jdks = config.fleet.development.zuluPackages; };
   };
 

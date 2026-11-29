@@ -49,7 +49,6 @@ in
 
     services.gnome = {
       core-apps.enable = false;
-      gnome-browser-connector.enable = false;
       gnome-initial-setup.enable = false;
       gnome-remote-desktop.enable = false;
       gnome-user-share.enable = false;
@@ -59,7 +58,16 @@ in
     services.avahi.enable = false;
     services.dleyna.enable = false;
 
-    fleet.gnome.extensions = [ pkgs.gnomeExtensions.blur-my-shell ];
+    fleet.gnome.extensions = with pkgs.gnomeExtensions; [
+      appindicator
+      blur-my-shell
+      caffeine
+      copyous
+      dash-to-dock
+      dynamic-music-pill
+      vitals
+      wallpaper-slideshow
+    ];
     environment.systemPackages = [ pkgs.bibata-cursors ] ++ extensions;
 
     programs.dconf.profiles.user.databases = [
@@ -86,6 +94,9 @@ in
           ];
         } // lib.optionalAttrs (lib.elem pkgs.gnomeExtensions.blur-my-shell.extensionUuid extensionIds) {
           "org/gnome/shell/extensions/blur-my-shell/applications".blur = false;
+        } // lib.optionalAttrs (lib.elem pkgs.gnomeExtensions.copyous.extensionUuid extensionIds) {
+          # Gda 6 can crash GNOME Shell when Copyous opens its SQLite database.
+          "org/gnome/shell/extensions/copyous".database-backend = "json";
         };
       }
     ];
