@@ -17,14 +17,14 @@
 
 | 改动 | 维护位置 |
 | --- | --- |
-| 硬件、引导、磁盘布局和单机功能选择 | [NBook 主机配置](hosts/personal/NBook/default.nix) 选择游戏支持和 Hermes 桌面控制。[本机性能参数](hosts/personal/NBook/performance.nix) 设置编译并发与 zram 容量。实际磁盘标识和探测到的硬件由 `site.nix` 引入 |
-| 机主的登录账户、权限、地区和应用偏好 | [noctiro 的配置](hosts/personal/noctiro.nix) 由其电脑按需导入，集中设置登录 Shell、UID/GID、管理员组、Nix 缓存镜像和 Bootvine。Hermes 工具、模型和 MCP 连接通过[个人 profile](docs/personal/desktop.md#hermes-工作区) 调整 |
-| 个人电脑默认安装的软件 | [个人角色](nixos/roles/personal.nix)通过 `imports` 选择 Kitty、LibreWolf 等带配置的程序，通过 `fleet.apps` 清单选择 Chromium、Thunderbird 和 Hermes CLI 等软件包 |
+| 硬件、引导、磁盘布局和单机功能选择 | [NBook 主机配置](hosts/personal/NBook/default.nix) 启用游戏支持。[本机性能参数](hosts/personal/NBook/performance.nix) 设置编译并发与 zram 容量。实际磁盘标识和探测到的硬件由 `site.nix` 引入 |
+| 机主的登录账户、权限、地区和应用偏好 | [noctiro 的配置](hosts/personal/noctiro.nix) 由其电脑按需导入，集中设置登录 Shell、UID/GID、管理员组、Nix 缓存镜像和 Bootvine |
+| 个人电脑默认安装的软件 | [个人角色](nixos/roles/personal.nix)通过 `imports` 选择 Kitty、LibreWolf 等带配置的程序，通过 `fleet.apps` 清单选择 Chromium、Thunderbird 等软件包 |
 | 单个程序的配置、默认文件关联、收藏或快捷键声明 | [`nixos/programs/`](nixos/programs/)，例如 [LibreWolf 的网页关联](nixos/programs/librewolf.nix) 和 [Kitty 的启动快捷键](nixos/programs/kitty/) |
 | Wayland 会话、输入法、字体和音频 | [`nixos/desktop/`](nixos/desktop/) |
 | GDM、GNOME 原生应用（Nautilus、Loupe）、收藏栏与快捷键的 dconf 设置 | [GNOME 模块](nixos/desktop/gnome.nix) |
 | GNOME Shell 扩展的安装、启用和专属设置 | [扩展模块](nixos/desktop/gnome-extensions.nix)，包括 Copyous 的数据库设置 |
-| 守护进程、socket、服务账户和运行策略 | [`nixos/services/`](nixos/services/)，例如 [Hermes 桌面驱动与网关](nixos/services/hermes/) 和 [Ananicy 进程规则](nixos/services/ananicy/README.md) |
+| 守护进程、socket、服务账户和运行策略 | [`nixos/services/`](nixos/services/)，例如 [Ananicy 进程规则](nixos/services/ananicy/README.md) |
 | 可复用的系统策略 | 构建任务调度、BBR 和 zram 见[工作站性能配置](nixos/system/workstation-performance.nix)。电源和安全策略见 [TLP](nixos/system/laptop-power.nix) 和 [AppArmor](nixos/system/apparmor/) |
 | 个人账户和受管用户文件的部署方式 | [`nixos/users/`](nixos/users/) |
 | 软件包来源、版本和构建方式 | [`packages/`](packages/) |
@@ -57,7 +57,7 @@ Git flake 使用已登记文件的当前工作树，新建公共模块可用 `gi
 
 ## 检查配置
 
-在公共仓库根目录运行 `nix flake check`。在已安装的主机上加 `--impure`，检查也会求值本机的实际系统配置。`nbook-eval` 用模拟磁盘配置检查 NBook，`personal-role` 验证个人角色的默认值与覆盖，`hermes-features` 验证 Hermes 桌面驱动和网关启动程序，`server-security` 用虚拟机检查服务器的安全策略。[检查定义](checks/default.nix)
+在公共仓库根目录运行 `nix flake check`。在已安装的主机上加 `--impure`，检查也会求值本机的实际系统配置。`nbook-eval` 用模拟磁盘配置检查 NBook，`personal-role` 验证个人角色的默认值与覆盖，`server-security` 用虚拟机检查服务器的安全策略。[检查定义](checks/default.nix)
 
 ## 许可证
 

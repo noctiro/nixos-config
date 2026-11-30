@@ -1,4 +1,4 @@
-{ pkgs, desktop-nixpkgs, hermes-agent, sable }:
+{ pkgs, desktop-nixpkgs, sable }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -6,23 +6,22 @@ let
     localSystem = system;
     config.allowUnfreePackages = [ "anytype" "anytype-heart" "cider-2" ];
   };
-  hermesPackages = hermes-agent.packages.${system};
-  lock = pkgs.lib.importJSON ../flake.lock;
-  lockedHermes = lock.nodes.${lock.nodes.${lock.root}.inputs.hermes-agent}.locked;
-  hermesRelease = builtins.match "refs/tags/v([0-9]+[.][0-9]+[.][0-9]+)" (lockedHermes.ref or "");
 in
 {
-  inherit (desktop) anytype cc-switch codex tor-browser vesktop;
-  cider = desktop.callPackage ./cider.nix { };
-  cua-driver = pkgs.callPackage ./cua-driver.nix {
-    upstream = hermesPackages.pm-cua-driver;
+  inherit (desktop) cc-switch codex tor-browser vesktop;
+  anytype = desktop.anytype.override {
+    anytype-heart = desktop.anytype-heart.overrideAttrs (old: {
+      # Go rejects embedded LLVM bitcode in cgo linker inputs.
+      preBuild = old.preBuild + ''
+        for archive in deps/libs/*/libtantivy_go.a; do
+          chmod u+w "$archive"
+          ${desktop.lib.getExe' desktop.buildPackages.binutils "objcopy"} \
+            --remove-section=.llvmbc --remove-section=.llvmcmd "$archive"
+        done
+      '';
+    });
   };
-  # The upstream package needs the release version to build its install stamp.
-  hermes-agent = hermesPackages.default.override (
-    pkgs.lib.optionalAttrs (hermesRelease != null && (hermes-agent.rev or null) == lockedHermes.rev) {
-      version = builtins.head hermesRelease;
-    }
-  );
+  cider = desktop.callPackage ./cider.nix { };
   sable = sable.packages.${system}.sable-desktop;
   tabby-terminal = pkgs.callPackage ./tabby-terminal.nix { };
 }

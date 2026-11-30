@@ -18,24 +18,6 @@
 
 Zsh 命令历史默认保存在 `~/.local/share/zsh/history`，zoxide 的目录记录位于 `~/.local/share/zoxide/`。[Zsh 配置](../../nixos/programs/zsh/)
 
-## Hermes 工作区
-
-个人角色安装 Hermes CLI，并为机主已有的网关配置当前 Nix 版本的启动程序和命令搜索路径。是否启用 GNOME 桌面控制由各主机选择。NBook 的 `/etc/hermes/config.yaml` 只声明 `computer_use.native_wayland`。Hermes 默认选用 CUA，本地终端后端默认连接宿主机桌面。[NBook 功能选择](../../hosts/personal/NBook/default.nix) · [配置模块](../../nixos/services/hermes/default.nix)
-
-工具开关、MCP 连接、模型、推理强度和 Webapp 设置由各自的 Hermes profile 保存。默认配置文件是 `~/.hermes/config.yaml`。用 `hermes tools` 选择入口并调整工具，用 `hermes tools --summary` 查看结果。CLI 和 Webapp 共用 CLI 工具选择，消息平台、API、ACP 和定时任务可分别设置。NBook 使用本地终端后端，启用的终端、文件和代码执行工具使用当前账户的宿主机权限。
-
-新账户完成 `hermes setup` 后，用 `hermes gateway install` 和 `hermes gateway start` 启动网关。要打开网页版，运行 `hermes config set webapp.enabled true`、`hermes gateway restart`，然后运行 `hermes webapp`。其他 profile 可用 `hermes -p work gateway restart` 重启自己的网关。[网关配置](../../nixos/services/hermes/gateway.nix)
-
-### 操作当前 GNOME 桌面
-
-NBook 启用了 `fleet.hermes.computerUse.enable`，`cua-driver.service` 随图形会话启停。需要操作当前桌面的入口在 Hermes 中启用 `computer_use`。网关通过用户的 Unix socket 连接驱动，操作审批由 Hermes 按入口处理。[桌面驱动配置](../../nixos/services/hermes/computer-use.nix)
-
-在 Hermes 中说“截取当前整个桌面”，或“找到 LibreWolf 的窗口，列出它提供的控件”。整屏截图使用 GNOME 的截图门户。原生应用的按钮和 LibreWolf 的网页按钮只要提供 AT-SPI 无障碍信息，就可以按名称操作。
-
-`hermes computer-use doctor` 在 NBook 的 GNOME 51 上会把 `wayland_backend` 标为失败。上游用于定位和激活目标窗口的 WinRects 扩展仅支持 GNOME 45–49。驱动无法确认目标窗口时会拒绝按前台像素坐标点击，自绘控件也会因此受限。[上游 GNOME 兼容说明](https://github.com/trycua/cua/blob/cua-driver-rs-v0.52.0/libs/cua-driver/wayland-helper/README.md#gnome-shell-compatibility)
-
-用 `hermes computer-use status` 检查驱动版本，`systemctl --user status cua-driver` 查看当前图形会话的驱动服务。
-
 ## 选择 Java 版本
 
 个人桌面默认使用 Zulu 25，也提供 21、17 和 8。`fleet.development.zuluVersions` 决定 Gradle 可发现的 JDK 和 PrismLauncher 可选的运行时。[Java 配置](../../nixos/programs/development/)

@@ -1,4 +1,4 @@
-{ pkgs, lib, personal, desktop }:
+{ pkgs, lib, personal, desktop, uu-remote-linux }:
 
 let
   systemWith = module: lib.nixosSystem {
@@ -14,6 +14,7 @@ let
   desktopPreset = (systemWith desktop).config;
   personalHost = systemWith personal;
   owner = (personalHost.extendModules {
+    specialArgs = { inherit uu-remote-linux; };
     modules = [ ../hosts/personal/noctiro.nix ];
   }).config;
   otherHost = personalHost.extendModules {
@@ -23,7 +24,6 @@ let
       users.users.desktop-user.group = "editors";
       fleet.apps.kitty.enable = false;
       fleet.apps.librewolf.enable = false;
-      fleet.hermes.settings.webapp.enabled = true;
       fleet.gnome.extensions = lib.mkForce [ ];
       fleet.development.zuluVersions = [ 17 ];
       environment.sessionVariables.JAVA21_HOME = "/opt/other-jdk";
@@ -31,9 +31,6 @@ let
     } ];
   };
   cfg = otherHost.config;
-  withoutHermes = otherHost.extendModules {
-    modules = [ { fleet.apps.hermes-agent.enable = false; } ];
-  };
   user = cfg.users.users.desktop-user;
   inputSources = lib.concatMap (db: db.settings."org/gnome/desktop/input-sources".sources or [ ])
     cfg.programs.dconf.profiles.user.databases;
@@ -44,10 +41,9 @@ assert personalHost.config.fleet.apps.kitty.enable;
 assert lib.filterAttrs (_: account: account.isNormalUser) personalHost.config.users.users == { };
 assert !personalHost.config.services.bootvine.enable;
 assert owner.fleet.personal.user == "noctiro" && owner.services.bootvine.enable;
-assert owner.fleet.hermes.settings == { };
-assert !owner.fleet.hermes.computerUse.enable;
+assert owner.fleet.apps.croc.enable && owner.fleet.apps.uu-remote-linux.enable;
+assert lib.elem owner.fleet.apps.uu-remote-linux.package owner.systemd.packages;
 assert personalHost.config.fleet.userFiles.user == null;
-assert !(personalHost.config.environment.etc ? "hermes/config.yaml");
 assert personalHost.config.xdg.mime.defaultApplications."x-scheme-handler/https" == "librewolf.desktop";
 assert personalHost.config.fleet.apps.chromium.enable && personalHost.config.fleet.apps.thunderbird.enable;
 assert user.isNormalUser && user.uid == null && user.group == "editors";
@@ -56,10 +52,6 @@ assert cfg.fleet.userFiles.user == "desktop-user";
 assert cfg.environment.etc ? "nixos-personal/zed-settings.json";
 assert !(cfg.environment.etc ? "nixos-personal/kitty.conf");
 assert !(cfg.xdg.mime.defaultApplications ? "x-scheme-handler/https");
-assert cfg.environment.etc ? "hermes/config.yaml";
-assert !(withoutHermes.config.environment.etc ? "hermes/config.yaml");
-assert !(cfg.systemd.user.services ? hermes-gateway);
-assert !(cfg.systemd.user.services ? cua-driver) && !(cfg.environment.etc ? "hermes/.env");
 assert lib.any (db: toString (db.settings."org/gnome/shell".enabled-extensions or "")
   == toString (lib.gvariant.mkEmptyArray lib.gvariant.type.string)) cfg.programs.dconf.profiles.user.databases;
 assert lib.all (db: !(db.settings or { } ? "org/gnome/shell/extensions/copyous")) cfg.programs.dconf.profiles.user.databases;
