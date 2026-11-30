@@ -1,5 +1,8 @@
-{ nixosModules, disko, lanzaboote, ... }:
+{ pkgs, nixosModules, disko, lanzaboote, uu-remote-linux, ... }:
 
+let
+  uuRemote = uu-remote-linux.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   imports = [
     ../noctiro.nix
@@ -17,6 +20,9 @@
   system.stateVersion = "26.05";
 
   fleet.hermes.computerUse.enable = true;
+  fleet.apps.uu-remote-linux.package = uuRemote;
+  # Install the user unit for the desktop launcher to start on demand.
+  systemd.packages = [ uuRemote ];
 
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;

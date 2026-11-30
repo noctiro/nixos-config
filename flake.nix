@@ -17,9 +17,13 @@
       url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/v26.11.5&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    uu-remote-linux = {
+      url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.71&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, hermes-agent, sable, ... }:
+  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, hermes-agent, sable, uu-remote-linux, ... }:
     let
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
@@ -28,7 +32,7 @@
       nixosModules = import ./nixos { inherit lib extraPackagesFor; };
       mkHost = import ./hosts/mk-host.nix {
         inherit lib;
-        specialArgs = { inherit nixosModules disko lanzaboote; };
+        specialArgs = { inherit nixosModules disko lanzaboote uu-remote-linux; };
       };
     in
     {
