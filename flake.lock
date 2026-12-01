@@ -17,11 +17,11 @@
     },
     "desktop-nixpkgs": {
       "locked": {
-        "lastModified": 1795772528,
-        "narHash": "sha256-d0N1WvnGFNxDKfdB1J1iqm/Y41qDWqw6DkIH7rwdyNM=",
+        "lastModified": 1796120664,
+        "narHash": "sha256-xeAxfCOUhBh+uFVebL65F4qoGCJi4Z6d45upDH2t+dk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7387b85bd88ea125935fc231d98dbeec84ca33da",
+        "rev": "b5d3ea6c1e32509e55bbdc01820891a07adc47a6",
         "type": "github"
       },
       "original": {
@@ -38,11 +38,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789770686,
-        "narHash": "sha256-uZkBR7yHdIKUFB5SZdfgh1qkGfI3XmYmI/lTiquxbck=",
+        "lastModified": 1796026689,
+        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "725ea35e410ad83be4931d1bff7e090eacaf3563",
+        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795832974,
-        "narHash": "sha256-XN5NAtLERsuB/F5DWyeUxpxILlFEHbNSUaBYOIzRJp4=",
+        "lastModified": 1796121032,
+        "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
         "type": "github"
       },
       "original": {
@@ -132,6 +132,7 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
+          "lanzaboote",
           "nixpkgs"
         ]
       },
@@ -162,6 +163,7 @@
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
+          "lanzaboote",
           "nixpkgs"
         ]
       },
@@ -186,16 +188,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795809110,
-        "narHash": "sha256-e6V3BXjIxynQwloagAL+HRZttEq9NcLU+M9z0ogBmYs=",
-        "ref": "refs/tags/v26.11.5",
-        "rev": "59ad24fc9a652fce8593cbda104dbaa151f0b9aa",
+        "lastModified": 1796074877,
+        "narHash": "sha256-p3mutCRhWa218g5F20y0QtBTfpnMbM+IIccfhbJkES8=",
+        "ref": "refs/tags/v26.11.6",
+        "rev": "b92a70282be6754c53d1ec4185a439b3c055944e",
         "shallow": true,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
       },
       "original": {
-        "ref": "refs/tags/v26.11.5",
+        "ref": "refs/tags/v26.11.6",
         "shallow": true,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
@@ -225,16 +227,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1795950429,
-        "narHash": "sha256-uVSdMfm26sc8dnglHcit/75ViAKNSpAmM19s6E4nzxk=",
-        "ref": "refs/tags/v0.2.71",
-        "rev": "bedbed667e3a82497537ae46d2e6051a5b42b71c",
+        "lastModified": 1796102916,
+        "narHash": "sha256-YQOEwsut7mPFwiDWRyzqx+4rcF3okQ6QFBlACw7kDhA=",
+        "ref": "refs/tags/v0.2.72",
+        "rev": "c2a212270be1b4c78245c86f82af05f54daa93f7",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/VallierDev/uu-remote-linux"
       },
       "original": {
-        "ref": "refs/tags/v0.2.71",
+        "ref": "refs/tags/v0.2.72",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/VallierDev/uu-remote-linux"

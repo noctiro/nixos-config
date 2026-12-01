@@ -18,7 +18,11 @@ in
 
   time.timeZone = lib.mkDefault "Asia/Singapore";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
-  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30" ];
+  nix.settings.substituters = [
+    "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30"
+    "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=32"
+    "https://mirror.sjtu.edu.cn/nix-channels/store?priority=34"
+  ];
 
   fleet.apps.croc = pkgs.croc;
   fleet.apps.uu-remote-linux.package = uu-remote-linux.packages.${pkgs.stdenv.hostPlatform.system}.default;

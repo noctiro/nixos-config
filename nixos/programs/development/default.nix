@@ -46,6 +46,7 @@ in
       python3
       rustup
       uv
+      zig
     ] ++ toolchain.javaPackagesFor config.programs.java.package;
     environment.etc = builtins.listToAttrs (map (jdk:
       lib.nameValuePair (jdkEtcPath jdk) { source = jdk.package.home; }
