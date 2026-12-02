@@ -35,6 +35,7 @@ in
     environment.systemPackages = with pkgs; toolchain.buildTools ++ [
       bun
       cmake
+      flutter
       fnm
       gnumake
       ninja
