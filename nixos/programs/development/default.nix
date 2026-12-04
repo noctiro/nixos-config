@@ -44,6 +44,7 @@ in
       perl
       pkg-config
       (pnpm.override { nodejs-slim = nodejs-slim_26; })
+      protobuf
       python3
       rustup
       uv
