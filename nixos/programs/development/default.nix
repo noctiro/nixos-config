@@ -48,6 +48,7 @@ in
       python3
       rustup
       uv
+      wrangler
       zig
     ] ++ toolchain.javaPackagesFor config.programs.java.package;
     environment.etc = builtins.listToAttrs (map (jdk:
