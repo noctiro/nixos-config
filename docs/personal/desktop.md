@@ -22,7 +22,7 @@ Zsh 命令历史默认保存在 `~/.local/share/zsh/history`，zoxide 的目录�
 
 个人桌面默认使用 Zulu 25，也提供 21、17 和 8。`fleet.development.zuluVersions` 决定 Gradle 可发现的 JDK 和 PrismLauncher 可选的运行时。[Java 配置](../../nixos/programs/development/)
 
-在有 Gradle Wrapper 的项目根目录运行以下命令，用 JDK 21 构建。其他版本可将 `zulu21` 换成 `zulu8`、`zulu17` 或 `zulu25`。
+在含 Gradle Wrapper 的项目根目录构建。把 `zulu21` 中的版本号换成所需版本。
 
 ```bash
 nix develop '/etc/nixos#zulu21' --command ./gradlew build
@@ -30,7 +30,7 @@ nix develop '/etc/nixos#zulu21' --command ./gradlew build
 
 ## 构建 OpenWrt
 
-在 OpenWrt 源码根目录运行 `nix develop '/etc/nixos#openwrt'`，然后在打开的 shell 中更新 feeds、选择配置并构建固件。
+在 OpenWrt 源码根目录用 `nix develop '/etc/nixos#openwrt'` 进入构建 shell。
 
 ```bash
 ./scripts/feeds update -a
@@ -42,7 +42,7 @@ make -j"$(nproc)"
 
 ## 配置 Mihomo 订阅
 
-用 `sudoedit /etc/mihomo-updater/subscription.url` 创建 root 所有的普通文件，填入一行 HTTPS 订阅地址。保存后设置权限并启动更新。
+用 `sudoedit /etc/mihomo-updater/subscription.url` 创建 root 所有的普通文件，填入一行 HTTPS 订阅地址。
 
 ```bash
 sudo chmod 0600 /etc/mihomo-updater/subscription.url

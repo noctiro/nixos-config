@@ -2,7 +2,7 @@
 
 在固件中暂时关闭 Secure Boot，用 64 位 Intel/AMD 版 NixOS Minimal ISO 以 UEFI 模式启动。接入网络，Wi-Fi 可用 `nmtui` 连接。[下载 Minimal ISO](https://nixos.org/download/#nixos-iso)
 
-**安装会清空目标 NVMe 整盘。** 先用 `lsblk -d -o NAME,MODEL,SIZE,TRAN,RM,RO` 核对磁盘。脚本会选择唯一一块可写、不可移除的 NVMe 盘。
+脚本要求恰好一块可写、不可移除的 NVMe 盘，**安装会清空整盘**。先用 `lsblk -d -o NAME,MODEL,SIZE,TRAN,RM,RO` 核对目标盘。
 
 ```bash
 git clone https://github.com/noctiro/nixos-config.git &&
