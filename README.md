@@ -29,6 +29,7 @@
 | 构建调度、BBR、zram、电源和安全策略 | [工作站性能](nixos/system/workstation-performance.nix) · [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
 | 用户配置的部署 | [`nixos/users/`](nixos/users/)，`fleet.personal.user` 指定 SSH、Kitty、Zed 和 Gradle 配置的账户 |
 | 软件包来源、版本和构建方式 | [`packages/`](packages/) |
+| 由 uv2nix 打包的命令行工具 | [`packages/uv-tools/`](packages/uv-tools/README.md) |
 | 项目的临时开发环境 | [`devshells/`](devshells/)，与系统开发工具共用 [工具链](packages/toolchain.nix) |
 
 在机主配置中用 `fleet.apps.tree = pkgs.tree;` 添加软件。单机可用 `fleet.apps.<名称>.enable = false;` 停用应用及其快捷键、收藏和默认关联。默认 MIME 关联可用 `lib.mkDefault` 声明以便覆盖。

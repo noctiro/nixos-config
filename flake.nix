@@ -20,9 +20,24 @@
       url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.72&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+    };
   };
 
-  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, sable, uu-remote-linux, ... }:
+  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, sable, uu-remote-linux, ... }@inputs:
     let
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
@@ -42,6 +57,9 @@
         inherit (extraPackagesFor pkgs) cc-switch cider codex tabby-terminal;
         inherit (disko.packages.${pkgs.stdenv.hostPlatform.system}) disko;
         inherit (pkgs) sbctl;
+      } // import ./packages/uv-tools {
+        inherit pkgs;
+        inherit (inputs) pyproject-nix uv2nix pyproject-build-systems;
       });
       devShells = forEachPkgs (pkgs: import ./devshells { inherit pkgs; });
       checks.x86_64-linux = import ./checks {
