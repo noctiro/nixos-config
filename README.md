@@ -32,7 +32,7 @@
 | 由 uv2nix 打包的命令行工具 | [`packages/uv-tools/`](packages/uv-tools/README.md) |
 | 项目的临时开发环境 | [`devshells/`](devshells/)，与系统开发工具共用 [工具链](packages/toolchain.nix) |
 
-在机主配置中用 `fleet.apps.tree = pkgs.tree;` 添加软件。单机可用 `fleet.apps.<名称>.enable = false;` 停用应用及其快捷键、收藏和默认关联。默认 MIME 关联可用 `lib.mkDefault` 声明以便覆盖。
+在机主配置中用 `fleet.apps.tree = pkgs.tree;` 添加软件。仓库维护的额外软件包来自 `packages/default.nix`，个人角色和机主配置都可以通过 `extraPackages` 把它们加入 `fleet.apps`。单机可用 `fleet.apps.<名称>.enable = false;` 停用应用及其快捷键、收藏和默认关联。默认 MIME 关联可用 `lib.mkDefault` 声明以便覆盖。
 
 其他 flake 可导入 `nixosModules.personal`、`nixosModules.server` 或桌面预设 `nixosModules.desktop`（GNOME 和 Kitty）。[模块导出](nixos/default.nix)
 

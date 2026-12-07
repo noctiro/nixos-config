@@ -1,4 +1,4 @@
-{ pkgs, lib, personal, desktop, uu-remote-linux }:
+{ pkgs, lib, personal, desktop }:
 
 let
   systemWith = module: lib.nixosSystem {
@@ -14,7 +14,6 @@ let
   desktopPreset = (systemWith desktop).config;
   personalHost = systemWith personal;
   owner = (personalHost.extendModules {
-    specialArgs = { inherit uu-remote-linux; };
     modules = [ ../hosts/personal/noctiro.nix ];
   }).config;
   otherHost = personalHost.extendModules {
@@ -43,6 +42,8 @@ assert !personalHost.config.services.bootvine.enable;
 assert owner.fleet.personal.user == "noctiro" && owner.services.bootvine.enable;
 assert owner.fleet.apps.croc.enable && owner.fleet.apps.uu-remote-linux.enable;
 assert lib.elem owner.fleet.apps.uu-remote-linux.package owner.systemd.packages;
+assert !(personalHost.config.fleet.apps ? vetta);
+assert owner.fleet.apps.vetta.enable && lib.elem owner.fleet.apps.vetta.package owner.environment.systemPackages;
 assert personalHost.config.fleet.userFiles.user == null;
 assert personalHost.config.xdg.mime.defaultApplications."x-scheme-handler/https" == "librewolf.desktop";
 assert personalHost.config.fleet.apps.chromium.enable && personalHost.config.fleet.apps.thunderbird.enable;

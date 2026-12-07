@@ -128,6 +128,28 @@
         "type": "github"
       }
     },
+    "open-vetta": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796639269,
+        "narHash": "sha256-shDPb0gGiKuRSKrSuByIWVtdsK9JgHXzLECQdwK+Q84=",
+        "ref": "refs/tags/v0.6.43",
+        "rev": "4c70859e94189ca32a865a9b568a2c665b78ecef",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/openvetta/open-vetta"
+      },
+      "original": {
+        "ref": "refs/tags/v0.6.43",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/openvetta/open-vetta"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -202,6 +224,7 @@
         "disko": "disko",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
+        "open-vetta": "open-vetta",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
         "sable": "sable",

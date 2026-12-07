@@ -1,4 +1,4 @@
-{ config, lib, pkgs, uu-remote-linux, ... }:
+{ config, lib, pkgs, extraPackages, ... }:
 
 let
   user = config.fleet.personal.user;
@@ -24,8 +24,14 @@ in
     "https://mirror.sjtu.edu.cn/nix-channels/store?priority=34"
   ];
 
-  fleet.apps.croc = pkgs.croc;
-  fleet.apps.uu-remote-linux.package = uu-remote-linux.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  fleet.apps = lib.filterAttrs (_: package: package != null) {
+    # Command-line tools.
+    inherit (pkgs) croc libwebp;
+
+    # Desktop applications.
+    inherit (pkgs) mpv;
+    inherit (extraPackages) uu-remote-linux vetta;
+  };
   # Make the user unit available for the desktop launcher to start on demand.
   systemd.packages = lib.optional (uuRemote.enable && uuRemote.package != null) uuRemote.package;
 

@@ -1,4 +1,4 @@
-{ pkgs, desktop-nixpkgs, sable }:
+{ pkgs, desktop-nixpkgs, sable, open-vetta, uu-remote-linux }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -24,4 +24,6 @@ in
   cider = desktop.callPackage ./cider.nix { };
   sable = sable.packages.${system}.sable-desktop;
   tabby-terminal = pkgs.callPackage ./tabby-terminal.nix { };
+  uu-remote-linux = uu-remote-linux.packages.${system}.default;
+  vetta = open-vetta.packages.${system}.vetta or null;
 }

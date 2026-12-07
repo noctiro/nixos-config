@@ -19,6 +19,8 @@ in
     ../users/personal.nix
   ];
 
+  _module.args.extraPackages = extraPackages;
+
   networking.networkmanager.enable = true;
   services.flatpak.enable = false;
   programs.git.config.init.defaultBranch = "main";
@@ -27,8 +29,13 @@ in
     (lib.mkDefault "moe.sable.client.desktop");
 
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) {
-    inherit (pkgs) btop chromium fastfetch fd gh libreoffice pciutils qbittorrent thunderbird zellij;
-    inherit (extraPackages) anytype cc-switch cider codex sable tabby-terminal tor-browser vesktop;
+    # Command-line tools.
+    inherit (pkgs) btop fastfetch fd gh pciutils zellij;
+    inherit (extraPackages) codex;
+
+    # Desktop applications.
+    inherit (pkgs) chromium libreoffice qbittorrent thunderbird;
+    inherit (extraPackages) anytype cc-switch cider sable tabby-terminal tor-browser vesktop;
     prismlauncher = pkgs.prismlauncher.override { jdks = config.fleet.development.zuluPackages; };
   };
 }

@@ -1,4 +1,4 @@
-{ pkgs, lib, mkHost, nixosModules, uu-remote-linux }:
+{ pkgs, lib, mkHost, nixosModules }:
 
 let
   nbookDir = ../hosts/personal/NBook;
@@ -16,7 +16,7 @@ in
   nbook-eval =
     builtins.seq nbook.config.system.build.toplevel.drvPath
     (pkgs.runCommandLocal "nbook-eval" { } ''touch "$out"'');
-  personal-role = import ./personal-role.nix { inherit pkgs lib uu-remote-linux; inherit (nixosModules) personal desktop; };
+  personal-role = import ./personal-role.nix { inherit pkgs lib; inherit (nixosModules) personal desktop; };
   server-security = pkgs.testers.runNixOSTest {
     imports = [ ./server-security.nix ];
     nodes.server.imports = [ nixosModules.server ];

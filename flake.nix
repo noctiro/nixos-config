@@ -20,6 +20,10 @@
       url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.72&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    open-vetta = {
+      url = "git+https://github.com/openvetta/open-vetta?ref=refs/tags/v0.6.43&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -37,16 +41,16 @@
     };
   };
 
-  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, sable, uu-remote-linux, ... }@inputs:
+  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, sable, uu-remote-linux, open-vetta, ... }@inputs:
     let
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
         (system: f nixpkgs.legacyPackages.${system});
-      extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs sable; };
+      extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs sable open-vetta uu-remote-linux; };
       nixosModules = import ./nixos { inherit lib extraPackagesFor; };
       mkHost = import ./hosts/mk-host.nix {
         inherit lib;
-        specialArgs = { inherit nixosModules disko lanzaboote uu-remote-linux; };
+        specialArgs = { inherit nixosModules disko lanzaboote; };
       };
     in
     {
@@ -64,7 +68,7 @@
       devShells = forEachPkgs (pkgs: import ./devshells { inherit pkgs; });
       checks.x86_64-linux = import ./checks {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        inherit lib mkHost nixosModules uu-remote-linux;
+        inherit lib mkHost nixosModules;
       };
     };
 }
