@@ -260,16 +260,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796074877,
-        "narHash": "sha256-p3mutCRhWa218g5F20y0QtBTfpnMbM+IIccfhbJkES8=",
-        "ref": "refs/tags/v26.11.6",
-        "rev": "b92a70282be6754c53d1ec4185a439b3c055944e",
+        "lastModified": 1796501944,
+        "narHash": "sha256-J88f+frvZQB99vqD3DnMjZ+6In4iaTA2F1mB2VFLhSA=",
+        "ref": "refs/tags/v26.12.3",
+        "rev": "f707103f1fa9357d946a8e1463277c4b37948dab",
         "shallow": true,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
       },
       "original": {
-        "ref": "refs/tags/v26.11.6",
+        "ref": "refs/tags/v26.12.3",
         "shallow": true,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
@@ -299,16 +299,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796102916,
-        "narHash": "sha256-YQOEwsut7mPFwiDWRyzqx+4rcF3okQ6QFBlACw7kDhA=",
-        "ref": "refs/tags/v0.2.72",
-        "rev": "c2a212270be1b4c78245c86f82af05f54daa93f7",
+        "lastModified": 1796743069,
+        "narHash": "sha256-OjfqnLIFKItBf4WbuoO+NyvSL4LjroU0ksfEYeyhnMw=",
+        "ref": "refs/tags/v0.2.81",
+        "rev": "4eaefbdfeb30b0f64f9eb4ae803006345e71933e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/VallierDev/uu-remote-linux"
       },
       "original": {
-        "ref": "refs/tags/v0.2.72",
+        "ref": "refs/tags/v0.2.81",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/VallierDev/uu-remote-linux"

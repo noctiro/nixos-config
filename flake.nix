@@ -13,11 +13,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sable = {
-      url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/v26.11.6&shallow=1";
+      url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/v26.12.3&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     uu-remote-linux = {
-      url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.72&shallow=1";
+      url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.81&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     open-vetta = {
