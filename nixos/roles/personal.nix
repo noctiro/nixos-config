@@ -34,7 +34,7 @@ in
     inherit (extraPackages) codex;
 
     # Desktop applications.
-    inherit (pkgs) chromium libreoffice qbittorrent thunderbird;
+    inherit (pkgs) chromium libreoffice qbittorrent thunderbird ayugram-desktop;
     inherit (extraPackages) anytype cc-switch cider sable tabby-terminal tor-browser vesktop;
     prismlauncher = pkgs.prismlauncher.override { jdks = config.fleet.development.zuluPackages; };
   };

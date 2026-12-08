@@ -21,7 +21,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     open-vetta = {
-      url = "git+https://github.com/openvetta/open-vetta?ref=refs/tags/v0.6.43&shallow=1";
+      url = "git+https://github.com/openvetta/open-vetta?ref=refs/tags/v0.6.45&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pyproject-nix = {

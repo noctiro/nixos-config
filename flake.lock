@@ -135,16 +135,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796639269,
-        "narHash": "sha256-shDPb0gGiKuRSKrSuByIWVtdsK9JgHXzLECQdwK+Q84=",
-        "ref": "refs/tags/v0.6.43",
-        "rev": "4c70859e94189ca32a865a9b568a2c665b78ecef",
+        "lastModified": 1796715705,
+        "narHash": "sha256-H/bSxmzL5/g/w44H2ONwaKF378rjQ54joGxQGv5WcIU=",
+        "ref": "refs/tags/v0.6.45",
+        "rev": "5d1d301d47fcea13485e4806ae386bd6733ad6e6",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/openvetta/open-vetta"
       },
       "original": {
-        "ref": "refs/tags/v0.6.43",
+        "ref": "refs/tags/v0.6.45",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/openvetta/open-vetta"
