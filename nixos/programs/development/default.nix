@@ -33,6 +33,7 @@ in
     };
     programs.nix-ld.enable = true;
     environment.systemPackages = with pkgs; toolchain.buildTools ++ [
+      android-tools
       bun
       cmake
       flutter

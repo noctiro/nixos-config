@@ -21,6 +21,8 @@ in
 
   _module.args.extraPackages = extraPackages;
 
+  nixpkgs.config.allowUnfree = true;
+
   networking.networkmanager.enable = true;
   services.flatpak.enable = false;
   programs.git.config.init.defaultBranch = "main";
@@ -30,11 +32,11 @@ in
 
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) {
     # Command-line tools.
-    inherit (pkgs) btop fastfetch fd gh pciutils zellij ffmpeg;
+    inherit (pkgs) btop fastfetch fd gh pciutils zellij ffmpeg nixd;
     inherit (extraPackages) codex;
 
     # Desktop applications.
-    inherit (pkgs) chromium libreoffice qbittorrent thunderbird ayugram-desktop;
+    inherit (pkgs) chromium libreoffice qbittorrent thunderbird ayugram-desktop livecaptions antigravity-ide obs-studio;
     inherit (extraPackages) anytype cc-switch cider sable tabby-terminal tor-browser vesktop;
     prismlauncher = pkgs.prismlauncher.override { jdks = config.fleet.development.zuluPackages; };
   };
