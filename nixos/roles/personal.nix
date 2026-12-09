@@ -30,7 +30,7 @@ in
 
   fleet.apps = lib.mapAttrs (_: package: { package = lib.mkDefault package; }) {
     # Command-line tools.
-    inherit (pkgs) btop fastfetch fd gh pciutils zellij;
+    inherit (pkgs) btop fastfetch fd gh pciutils zellij ffmpeg;
     inherit (extraPackages) codex;
 
     # Desktop applications.
