@@ -55,4 +55,4 @@ nixos-rebuild switch --sudo --impure --flake /etc/nixos
 
 ## 许可证
 
-原创配置与文档采用 [`AGPL-3.0-only`](LICENSE)。
+原创配置与文档采用 [`AGPL-3.0-or-later`](LICENSE)。
