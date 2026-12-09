@@ -47,15 +47,12 @@
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
         (system: f nixpkgs.legacyPackages.${system});
       extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs sable open-vetta uu-remote-linux; };
-      nixosModules = import ./nixos { inherit lib extraPackagesFor; };
-      mkHost = import ./hosts/mk-host.nix {
-        inherit lib;
-        specialArgs = { inherit nixosModules disko lanzaboote; };
-      };
+      nixosModules = import ./modules { inherit lib extraPackagesFor disko lanzaboote; };
+      hosts = import ./hosts { inherit lib nixosModules; };
     in
     {
       inherit nixosModules;
-      nixosConfigurations = import ./hosts { inherit lib mkHost nixosModules; };
+      nixosConfigurations = hosts.configurations;
 
       packages = forEachPkgs (pkgs: {
         inherit (extraPackagesFor pkgs) cc-switch cider codex tabby-terminal;
@@ -68,7 +65,8 @@
       devShells = forEachPkgs (pkgs: import ./devshells { inherit pkgs; });
       checks.x86_64-linux = import ./checks {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        inherit lib mkHost nixosModules;
+        inherit lib nixosModules;
+        inherit (hosts) mkHost;
       };
     };
 }

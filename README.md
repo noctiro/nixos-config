@@ -1,65 +1,38 @@
 # nixos-config
 
-个人电脑和服务器的 NixOS 26.11 配置。部分桌面软件来自 `nixos-unstable-small`。[依赖版本](flake.lock)
+自用的 NixOS 26.11 配置，管理个人电脑和服务器（部分桌面软件跟随 `nixos-unstable-small`）。
 
-## 主机与角色
+## 目录结构
 
-| 用途 | 每台机器的目录 | 共用角色 | 指南 |
-| --- | --- | --- | --- |
-| 个人电脑 | `hosts/personal/<主机名>/`，如 [NBook](hosts/personal/NBook/default.nix) | [个人桌面](nixos/roles/personal.nix) | [使用桌面](docs/personal/desktop.md) · [安装 NBook](docs/personal/nbook.md) |
-| 服务器 | `hosts/servers/<主机名>/` | [服务器](nixos/roles/server.nix) | [接入一台 VPS](docs/servers/vps.md) |
+- `modules/`：按用途拆开，桌面和服务器互不干扰
+  - `common/`：所有机器都会用到的基础配置（Nix 设置、防火墙、常用 CLI、AppArmor）
+  - `server/`：服务器共用配置（在 `common/` 基础上加 SSH、fail2ban、nftables）
+  - `personal/`：个人桌面共用配置，以及按需开启的模块（游戏、笔记本、Secure Boot、Btrfs+LUKS）
+- `hosts/`：每台机器一个目录（`hosts/<主机名>/`），以及机主个人配置（`hosts/noctiro.nix`）
+- `packages/`：第三方软件源（`nixos-unstable-small` 等）和自己打的包
+- `lib/`：复用的辅助函数（磁盘分区模板、开发工具链）
+- `devshells/`：临时用的开发环境（不同版本的 JDK、OpenWrt 构建环境）
+- `checks/`：快速求值检查，确认 NBook 和服务器配置都能正常评估
 
-目录名是默认主机名，须在两组中唯一。Flake 为含 `site.nix` 的目录导出 `nixosConfigurations.<主机名>`，并加载同目录的 `default.nix`（如有）。[主机发现](hosts/default.nix)
+## 约定
 
-`--impure` 允许读取 `/etc/nixos/hosts/` 下 Git 忽略的 `site.nix` 及其引用文件，用于引入本机硬件、磁盘标识、云平台设置和公钥。私钥和令牌由服务在运行时读取。
+1. **机器怎么接入**：在 `hosts/<主机名>/` 下放一个 `site.nix`，flake 就会自动把它识别成一台主机（同时加载同目录的 `default.nix`，如果有的话），目录名就是默认主机名。
+2. **明确写清用途**：每台机器在自己的 `default.nix` 或 `site.nix` 里直接导入 `nixosModules.personal` 或 `nixosModules.server`，不靠目录名或默认规则去猜。
+3. **本机信息不入库**：硬件配置、磁盘 ID、云厂商设置、SSH 公钥这些跟具体机器绑定的内容，都放在 Git 忽略的 `hosts/<主机名>/site.nix` 和 `hardware-configuration.nix` 里，构建时加 `--impure` 读取。密钥和订阅链接只在系统运行时读取，不写进配置。
+4. **软件开关**：桌面软件统一走 `fleet.apps.<名称>` 管理；某台机器不需要某个软件时，设 `enable = false` 就会把软件、快捷键、收藏和默认打开方式一起关掉。
+5. **模块导出**：[modules/default.nix](modules/default.nix) 只对外提供 3 套基础配置（`common`、`server`、`personal`）和 4 个可选模块（`gaming`、`laptop`、`secureBoot`、`btrfsLuks`），需要什么再按主机拼装。
 
-## 配置放在哪里
-
-| 改动 | 维护位置 |
-| --- | --- |
-| 所有主机的默认值 | [基础角色](nixos/roles/base.nix) |
-| 引导、磁盘布局和单机功能 | [NBook 主机目录](hosts/personal/NBook/) · [编译并发与 CPU、I/O 调度](hosts/personal/NBook/performance.nix) |
-| 机主的登录账户、权限、地区、Nix 缓存镜像和应用偏好 | [noctiro 的配置](hosts/personal/noctiro.nix) |
-| 个人电脑默认软件 | [个人角色](nixos/roles/personal.nix)用 `imports` 加载程序模块，用 `fleet.apps` 选择软件包 |
-| 程序配置及其默认文件关联、收藏和快捷键 | [`nixos/programs/`](nixos/programs/) |
-| Wayland 会话、输入法、字体和音频 | [`nixos/desktop/`](nixos/desktop/) |
-| GDM、GNOME 原生应用和 dconf 设置 | [GNOME 模块](nixos/desktop/gnome.nix) |
-| GNOME Shell 扩展 | [扩展模块](nixos/desktop/gnome-extensions.nix) |
-| 守护进程、socket、服务账户和运行策略 | [`nixos/services/`](nixos/services/) · [Ananicy 规则](nixos/services/ananicy/README.md) |
-| 构建调度、BBR、zram、内存保护、电源和安全策略 | [工作站性能](nixos/system/workstation-performance.nix) · [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
-| 用户配置的部署 | [`nixos/users/`](nixos/users/)，`fleet.personal.user` 指定 SSH、Kitty、Zed 和 Gradle 配置的账户 |
-| 软件包来源、版本和构建方式 | [`packages/`](packages/) |
-| 由 uv2nix 打包的命令行工具 | [`packages/uv-tools/`](packages/uv-tools/README.md) |
-| 项目的临时开发环境 | [`devshells/`](devshells/)，与系统开发工具共用 [工具链](packages/toolchain.nix) |
-
-在机主配置中用 `fleet.apps.tree = pkgs.tree;` 添加软件。仓库维护的额外软件包来自 `packages/default.nix`，个人角色和机主配置都可以通过 `extraPackages` 把它们加入 `fleet.apps`。单机可用 `fleet.apps.<名称>.enable = false;` 停用应用及其快捷键、收藏和默认关联。默认 MIME 关联可用 `lib.mkDefault` 声明以便覆盖。
-
-其他 flake 可导入 `nixosModules.personal`、`nixosModules.server` 或桌面预设 `nixosModules.desktop`（GNOME 和 Kitty）。[模块导出](nixos/default.nix)
-
-## 更新与回退
-
-用 `/etc/nixos` 工作树的所有者拉取配置。
+## 常用命令
 
 ```bash
-git -C /etc/nixos pull --ff-only
-```
-
-旧安装拉取后，将 `hosts/NBook/` 的本机文件移到 `hosts/personal/NBook/`，或将 `hosts/vps/` 移到 `hosts/servers/vps/`。
-
-在目标主机检查实际配置并切换。`nixos-rebuild` 默认按当前主机名选配置。
-
-```bash
+# 检查配置
 nix flake check --impure /etc/nixos
+
+# 应用配置（预览可把 switch --sudo 换成 build）
 nixos-rebuild switch --sudo --impure --flake /etc/nixos
 ```
 
-预览构建时将 `switch --sudo` 换成 `build`。回退用 `sudo nixos-rebuild switch --rollback`，或在启动菜单选择上一代系统。
-
-## 检查配置
-
-在公共仓库根目录运行 `nix flake check`。Git flake 读取已登记文件的工作树内容，新建公共模块可用 `git add -N -- 文件路径` 登记。
-
-检查使用模拟磁盘配置求值 NBook，验证个人角色的默认值与覆盖，并在虚拟机中检验服务器安全策略。[检查定义](checks/default.nix)
+文档：[桌面使用](docs/desktop.md) · [NBook 安装](docs/nbook.md) · [VPS 接入](docs/vps.md)
 
 ## 许可证
 

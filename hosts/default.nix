@@ -1,20 +1,31 @@
-{ lib, mkHost, nixosModules }:
+{ lib, nixosModules }:
 
 let
-  hostsIn = group: role:
+  mkHost = { directory, role ? null, site ? directory + "/site.nix" }:
     let
-      installed = /etc/nixos/hosts + "/${baseNameOf group}";
-      from = sites: lib.mapAttrs (name: _: mkHost {
-        inherit role;
-        directory = group + "/${name}";
-        site = sites + "/${name}/site.nix";
-      }) (lib.filterAttrs (name: type:
-        type == "directory" && builtins.pathExists (sites + "/${name}/site.nix")
-      ) (builtins.readDir sites));
+      hasDefault = builtins.pathExists (directory + "/default.nix");
     in
-    # With --impure, also load installed sites. The installer's generated site takes precedence.
-    lib.optionalAttrs (builtins.pathExists installed) (from installed) // from group;
+    lib.nixosSystem {
+      specialArgs = { inherit nixosModules; };
+      modules = [
+        { networking.hostName = lib.mkDefault (baseNameOf directory); }
+      ]
+      ++ lib.optional (role != null) role
+      ++ lib.optional hasDefault directory
+      ++ [ site ];
+    };
+
+  from = sites: lib.mapAttrs (name: _: mkHost {
+    directory = ./. + "/${name}";
+    site = sites + "/${name}/site.nix";
+  }) (lib.filterAttrs (name: type:
+    type == "directory" && builtins.pathExists (sites + "/${name}/site.nix")
+  ) (builtins.readDir sites));
+
+  installed = /etc/nixos/hosts;
 in
-lib.attrsets.unionOfDisjoint
-  (hostsIn ./personal nixosModules.personal)
-  (hostsIn ./servers nixosModules.server)
+{
+  inherit mkHost;
+  # With --impure, also load installed sites. The installer's generated site takes precedence.
+  configurations = lib.optionalAttrs (builtins.pathExists installed) (from installed) // from ./.;
+}

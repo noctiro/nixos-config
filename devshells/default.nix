@@ -1,7 +1,7 @@
 { pkgs }:
 
 let
-  toolchain = import ../packages/toolchain.nix { inherit pkgs; };
+  toolchain = import ../lib/toolchain.nix { inherit pkgs; };
   jdks = map toolchain.zulu.forMajor toolchain.zulu.defaultVersions;
   shells = map (jdk:
     pkgs.lib.nameValuePair jdk.name (pkgs.mkShell {
