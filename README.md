@@ -24,11 +24,30 @@
 
 ## 常用命令
 
-```bash
-# 检查配置
-nix flake check --impure /etc/nixos
+仓库根目录提供 [`justfile`](justfile)（已随 `common` 模块安装 `just`）：
 
-# 应用配置（预览可把 switch --sudo 换成 build）
+```bash
+# 查看所有任务
+just
+
+# 检查配置
+just check
+
+# 构建 / 临时测试 / 设为下次启动 / 立即切换（默认当前主机，也可传主机名）
+just build
+just test
+just boot
+just switch
+
+# 更新 flake.lock（不传参数则更新全部输入）
+just update
+just update nixpkgs
+```
+
+未安装 `just` 时可直接运行底层命令：
+
+```bash
+nix flake check --impure /etc/nixos
 nixos-rebuild switch --sudo --impure --flake /etc/nixos
 ```
 
