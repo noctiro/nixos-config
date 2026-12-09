@@ -11,6 +11,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    nixpkgs.useGlobalPackages = true;
 
     # Keep the common closure minimal on headless servers; hosts can override if needed.
     withNodeJs = lib.mkDefault false;
