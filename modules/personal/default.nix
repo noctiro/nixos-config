@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ../common
     ./fleet.nix
     ./desktop
     ./apps.nix

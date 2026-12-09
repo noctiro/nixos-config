@@ -1,16 +1,24 @@
-{ lib, extraPackagesFor, disko, lanzaboote }:
+{ lib, extraPackagesFor, disko, lanzaboote, nixvim }:
 
 let
   withExtraPackages = module: { pkgs, ... }: {
     imports = [ module ];
     _module.args.extraPackages = lib.mkDefault (extraPackagesFor pkgs);
   };
+  editor = lib.modules.importApply ./common/editor.nix { inherit nixvim; };
+  common = {
+    imports = [ ./common editor ];
+  };
 in
 {
   # Baselines
-  common = ./common;
-  server = ./server;
-  personal = withExtraPackages ./personal;
+  inherit common;
+  server = {
+    imports = [ common ./server ];
+  };
+  personal = withExtraPackages {
+    imports = [ common ./personal ];
+  };
 
   # Opt-in per-host modules
   gaming = ./personal/gaming.nix;

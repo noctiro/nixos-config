@@ -1,4 +1,4 @@
 {
-  imports = [ ../common ./ssh.nix ];
+  imports = [ ./ssh.nix ];
   networking.nftables.enable = true;
 }

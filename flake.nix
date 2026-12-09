@@ -12,6 +12,10 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim = {
+      url = "git+https://github.com/nix-community/nixvim?ref=nixos-26.11&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sable = {
       url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/v26.12.3&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -41,13 +45,13 @@
     };
   };
 
-  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, sable, uu-remote-linux, open-vetta, ... }@inputs:
+  outputs = { nixpkgs, desktop-nixpkgs, disko, lanzaboote, nixvim, sable, uu-remote-linux, open-vetta, ... }@inputs:
     let
       inherit (nixpkgs) lib;
       forEachPkgs = f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
         (system: f nixpkgs.legacyPackages.${system});
       extraPackagesFor = pkgs: import ./packages { inherit pkgs desktop-nixpkgs sable open-vetta uu-remote-linux; };
-      nixosModules = import ./modules { inherit lib extraPackagesFor disko lanzaboote; };
+      nixosModules = import ./modules { inherit lib extraPackagesFor disko lanzaboote nixvim; };
       hosts = import ./hosts { inherit lib nixosModules; };
     in
     {
