@@ -18,7 +18,7 @@
 | 改动 | 维护位置 |
 | --- | --- |
 | 所有主机的默认值 | [基础角色](nixos/roles/base.nix) |
-| 引导、磁盘布局和单机功能 | [NBook 主机目录](hosts/personal/NBook/) · [编译并发与 zram 容量](hosts/personal/NBook/performance.nix) |
+| 引导、磁盘布局和单机功能 | [NBook 主机目录](hosts/personal/NBook/) · [编译并发与 CPU、I/O 调度](hosts/personal/NBook/performance.nix) |
 | 机主的登录账户、权限、地区、Nix 缓存镜像和应用偏好 | [noctiro 的配置](hosts/personal/noctiro.nix) |
 | 个人电脑默认软件 | [个人角色](nixos/roles/personal.nix)用 `imports` 加载程序模块，用 `fleet.apps` 选择软件包 |
 | 程序配置及其默认文件关联、收藏和快捷键 | [`nixos/programs/`](nixos/programs/) |
@@ -26,7 +26,7 @@
 | GDM、GNOME 原生应用和 dconf 设置 | [GNOME 模块](nixos/desktop/gnome.nix) |
 | GNOME Shell 扩展 | [扩展模块](nixos/desktop/gnome-extensions.nix) |
 | 守护进程、socket、服务账户和运行策略 | [`nixos/services/`](nixos/services/) · [Ananicy 规则](nixos/services/ananicy/README.md) |
-| 构建调度、BBR、zram、电源和安全策略 | [工作站性能](nixos/system/workstation-performance.nix) · [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
+| 构建调度、BBR、zram、内存保护、电源和安全策略 | [工作站性能](nixos/system/workstation-performance.nix) · [TLP](nixos/system/laptop-power.nix) · [AppArmor](nixos/system/apparmor/) |
 | 用户配置的部署 | [`nixos/users/`](nixos/users/)，`fleet.personal.user` 指定 SSH、Kitty、Zed 和 Gradle 配置的账户 |
 | 软件包来源、版本和构建方式 | [`packages/`](packages/) |
 | 由 uv2nix 打包的命令行工具 | [`packages/uv-tools/`](packages/uv-tools/README.md) |

@@ -1,6 +1,6 @@
 {
   mapperName = "nbook-root";
-  btrfsMountOptions = [ "compress=zstd:3" "nodiscard" ];
+  btrfsMountOptions = [ "compress=zstd:3" "nodiscard" "noatime" ];
   subvolumes = {
     "@" = "/";
     "@home" = "/home";
