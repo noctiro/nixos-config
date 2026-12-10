@@ -1,29 +1,61 @@
+set positional-arguments
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set script-interpreter := ["bash", "-euo", "pipefail"]
+
 flake := justfile_directory()
+rebuild := flake / "scripts/rebuild.sh"
+update_tags := flake / "scripts/update-tags.sh"
 
 [private]
 default:
-    @{{ just_executable() }} --list --unsorted
-
-[private]
-_rebuild action sudo_flag="" host="" args="":
-    nixos-rebuild {{ action }}{{ if sudo_flag != "" { " " + sudo_flag } else { "" } }} --impure --flake "{{ flake }}{{ if host == "" { "" } else if host =~ '^-' { "" } else { "#" + host } }}"{{ if host =~ '^-' { " " + host } else { "" } }}{{ if args != "" { " " + args } else { "" } }}
+    @{{ just_executable() }} --justfile "{{ justfile() }}" --list --unsorted
 
 # Check flake evaluation and config
+[group('flake')]
+[script]
 check *args:
-    nix flake check --impure "{{ flake }}"{{ if args != "" { " " + args } else { "" } }}
+    cmd=(nix flake check --impure "{{ flake }}" "$@")
+    printf '%s' "${cmd[0]}"; printf ' %q' "${cmd[@]:1}"; printf '\n'
+    exec "${cmd[@]}"
+
+# Update tag-pinned inputs in flake.nix
+[group('flake')]
+[arg('check', long, short='n', value='--check', help='Check for newer tags without editing flake.nix')]
+[arg('major', long, value='--major', help='Allow SemVer major version bumps')]
+update-tags check="" major="" *inputs:
+    @"{{ update_tags }}" ${1:+"$1"} ${2:+"$2"} "${@:3}"
+
+# Update tag-pinned inputs and flake.lock (all inputs if omitted)
+[group('flake')]
+[arg('major', long, value='--major', help='Allow SemVer major version bumps')]
+[script]
+update major="" *inputs:
+    tag_args=(${1:+"$1"})
+    for arg in "${@:2}"; do
+        [[ "$arg" == -* ]] && break
+        tag_args+=("$arg")
+    done
+    "{{ update_tags }}" "${tag_args[@]}"
+    cmd=(nix flake update --flake "{{ flake }}" "${@:2}")
+    printf '%s' "${cmd[0]}"; printf ' %q' "${cmd[@]:1}"; printf '\n'
+    exec "${cmd[@]}"
 
 # Build without activating (default: current host)
-build host="" *args: (_rebuild "build" "" host args)
+[group('system')]
+build host="" *args:
+    @"{{ rebuild }}" build "$@"
 
 # Activate temporarily until reboot (default: current host)
-test host="" *args: (_rebuild "test" "--sudo" host args)
+[group('system')]
+test host="" *args:
+    @"{{ rebuild }}" test "$@"
 
 # Build and set for next boot (default: current host)
-boot host="" *args: (_rebuild "boot" "--sudo" host args)
+[group('system')]
+boot host="" *args:
+    @"{{ rebuild }}" boot "$@"
 
 # Build and switch immediately (default: current host)
-switch host="" *args: (_rebuild "switch" "--sudo" host args)
-
-# Update flake.lock (all inputs if omitted)
-update *inputs:
-    nix flake update --flake "{{ flake }}"{{ if inputs != "" { " " + inputs } else { "" } }}
+[group('system')]
+switch host="" *args:
+    @"{{ rebuild }}" switch "$@"

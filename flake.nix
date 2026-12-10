@@ -21,7 +21,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     uu-remote-linux = {
-      url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.81&shallow=1";
+      url = "git+https://github.com/VallierDev/uu-remote-linux?ref=refs/tags/v0.2.82&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     open-vetta = {

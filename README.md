@@ -13,6 +13,7 @@ Personal NixOS 26.11 configuration for workstations and servers (selected deskto
 - `lib/`: Helper functions (disk layouts, dev toolchains)
 - `devshells/`: Development shells (JDK versions, OpenWrt build environment)
 - `checks/`: Fast flake checks for NBook and server evaluation
+- `scripts/`: Repository maintenance scripts
 
 ## Conventions
 
@@ -39,7 +40,10 @@ just test
 just boot
 just switch
 
-# Update flake.lock (all inputs if omitted)
+# Check tag-pinned inputs for newer tags without editing flake.nix
+just update-tags --check
+
+# Update tag-pinned inputs (same major for SemVer; add --major to cross majors) and flake.lock
 just update
 just update nixpkgs
 ```
